@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/Projects.css";
 import { div as MDiv } from "motion/react-client";
 import ReusableTitle from "./sub-components/ReusableTitle";
@@ -6,7 +7,14 @@ import { projectData } from "../Data/Data";
 import { defaultSpring, fadeIn } from "../animations/animation";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
-import { Github, LinkIcon, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  FileText,
+  Github,
+  LinkIcon,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const ImageCarousel = ({ images }: { images: string[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -43,13 +51,13 @@ const ProjectsComp = () => (
   <div>
     <ReusableTitle title="Projects" />
     <div className="project-container">
-      {Object.entries(projectData).map(([key, project]) => (
+      {projectData.map((project) => (
         <MDiv
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
           className="project-card"
-          key={key}
+          key={project.slug}
         >
           <ImageCarousel images={project.projectImages} />
 
@@ -80,6 +88,20 @@ const ProjectsComp = () => (
             />
           </div>
           <div className="project-links">
+            <MDiv whileHover={{ scale: 0.95 }} className="case">
+              <Link
+                to={`/projects/${project.slug}`}
+                aria-label={`Read the ${project.projectTitle} case study`}
+              >
+                <FileText
+                  size={22}
+                  aria-hidden="true"
+                  className="case-icon"
+                />
+                <span>Case study</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </MDiv>
             <MDiv whileHover={{ scale: 0.95 }} className="live">
               <a
                 href={project.projectLinks.live}

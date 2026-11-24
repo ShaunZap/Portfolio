@@ -1,43 +1,267 @@
+import { useEffect, useMemo, useState } from "react";
+import { div as MDiv } from "motion/react-client";
+import { Link } from "react-router-dom";
+import {
+  ArrowUpRight,
+  Clock3,
+  FileUser,
+  Github,
+  Linkedin,
+  MapPin,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 import ReusableTitle from "./sub-components/ReusableTitle";
+import { AboutData, skillsData } from "../Data/Data";
+import { defaultSpring, fadeIn } from "../animations/animation";
 import "../styles/AboutComp.css";
-import { AboutData } from "../Data/Data";
+
+const coreSkillNames = [
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Tailwind CSS",
+];
+
+const allSkills = [
+  ...skillsData.frontendData,
+  ...skillsData.backEndData,
+  ...skillsData.databaseData,
+  ...skillsData.otherToolsData,
+];
+
+const hobbyKeys = Object.keys(AboutData.hobbies) as Array<
+  keyof typeof AboutData.hobbies
+>;
+
+function formatGoaTime() {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date());
+}
 
 const AboutComp = () => {
+  const [activeHobby, setActiveHobby] = useState<(typeof hobbyKeys)[number]>(
+    hobbyKeys[0]
+  );
+  const [localTime, setLocalTime] = useState(formatGoaTime);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setLocalTime(formatGoaTime());
+    }, 60_000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const toolbox = useMemo(
+    () =>
+      coreSkillNames
+        .map((name) => allSkills.find((skill) => skill.title === name))
+        .filter((skill): skill is NonNullable<typeof skill> => Boolean(skill)),
+    []
+  );
+
+  const paragraphs = AboutData.description.split("\n\n");
+  const activeCategory = AboutData.hobbies[activeHobby];
+
   return (
     <div>
       <ReusableTitle title={"About"} />
-      <div className="about-section-1">
-        <div className="image-container">
-          <img src={AboutData.profilePic} alt="shaun-image" />
-        </div>
-        <div className="about-description" data-testid="about-desc">
-          {AboutData.description}
-        </div>
-      </div>
-      <div className="about-section-2">
-        <div className="hobbies-title">{AboutData.subtitle}</div>
-        <div className="hobbies-description" data-testid="hobbie-desc">
-          {AboutData.description2}
-        </div>
-        <div className="hobbies-list">
-          {Object.entries(AboutData.hobbies).map(([key, category]) => (
-            <div className="hobbie-card" key={key}>
-              <div className="hobbie-title">{category.title}</div>
-              <ul>
-                {category.items.map((item, index) => (
-                  <li
-                    key={index}
-                    data-testid={`hobby-${item}-${index}-${category.title}`}
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+
+      <div className="about-bento">
+        <MDiv
+          className="about-card about-portrait-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <div className="about-portrait-frame">
+            <img src={AboutData.profilePic} alt="shaun-image" />
+          </div>
+          <div className="about-status">
+            <span className="about-status-dot" aria-hidden="true" />
+            {AboutData.availability}
+          </div>
+          <div className="about-location">
+            <MapPin size={14} strokeWidth={1.5} aria-hidden="true" />
+            {AboutData.location}
+          </div>
+          <div className="about-time">
+            <Clock3 size={14} strokeWidth={1.5} aria-hidden="true" />
+            {localTime} IST
+          </div>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-intro-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <span className="about-eyebrow">~/about</span>
+          <div className="about-description" data-testid="about-desc">
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-current-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <span className="about-eyebrow">Currently</span>
+          <div className="about-current">
+            <Sparkles size={16} strokeWidth={1.5} aria-hidden="true" />
+            <p>{AboutData.currently}</p>
+          </div>
+          <Link className="about-card-link" to="/projects">
+            See what I&apos;ve built
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-focus-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <span className="about-eyebrow">Focus</span>
+          <div className="about-focus-list">
+            {AboutData.focus.map((item) => (
+              <span className="about-focus-chip" key={item}>
+                {item}
+              </span>
+            ))}
+          </div>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-toolbox-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <div className="about-card-head">
+            <span className="about-eyebrow">Toolbox</span>
+            <Wrench size={15} strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <div className="about-toolbox">
+            {toolbox.map((skill) => (
+              <Link
+                className="about-tool"
+                to="/skills"
+                key={skill.title}
+                aria-label={`${skill.title} skills`}
+              >
+                <img src={skill.icon} alt="" aria-hidden="true" />
+                <span>{skill.title}</span>
+              </Link>
+            ))}
+          </div>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-hobbies-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <div className="about-hobbies-head">
+            <div>
+              <span className="about-eyebrow">{AboutData.subtitle}</span>
+              <h2>Off the Clock</h2>
             </div>
-          ))}
-        </div>
+            <div className="about-hobby-tabs" role="tablist" aria-label="Hobbies">
+              {hobbyKeys.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeHobby === key}
+                  className={`about-hobby-tab ${
+                    activeHobby === key ? "is-active" : ""
+                  }`}
+                  onClick={() => setActiveHobby(key)}
+                >
+                  {AboutData.hobbies[key].title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p className="about-hobbies-description" data-testid="hobbie-desc">
+            {AboutData.description2}
+          </p>
+
+          <div
+            className="about-hobby-panel"
+            role="tabpanel"
+            aria-label={activeCategory.title}
+          >
+            <ol>
+              {activeCategory.items.map((item, index) => (
+                <li
+                  key={item}
+                  data-testid={`hobby-${item}-${index}-${activeCategory.title}`}
+                >
+                  <span className="about-hobby-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </MDiv>
+
+        <MDiv
+          className="about-card about-connect-card"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <span className="about-eyebrow">Find me</span>
+          <h2 className="about-connect-title">Let&apos;s build something.</h2>
+          <div className="about-connect-links">
+            <a
+              href="https://www.linkedin.com/in/shaun-barreto/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin size={16} strokeWidth={1.5} aria-hidden="true" />
+              LinkedIn
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/shaun-j-barreto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={16} strokeWidth={1.5} aria-hidden="true" />
+              GitHub
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a href="/Shaun_J_Barreto_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <FileUser size={16} strokeWidth={1.5} aria-hidden="true" />
+              Résumé
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
+        </MDiv>
       </div>
     </div>
   );
 };
+
 export default AboutComp;

@@ -11,10 +11,10 @@
     "test": "vitest",
     "test:watch": "vitest --watch",
     "test:ui": "vitest --ui",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "sync:github": "node scripts/sync-github.mjs"
   },
   "dependencies": {
-    "jest-dom": "^4.0.0",
     "lucide-react": "^0.562.0",
     "motion": "^12.6.2",
     "react": "^19.0.0",

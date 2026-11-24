@@ -28,55 +28,50 @@ export const AboutData: AboutDatas = {
   profilePic: imageIcons.profilePic,
   description: `"Full-Stack Developer. AI Explorer. Problem Solver".
 
-Based in Goa, I bridge the gap between complex backend logic and high-fidelity frontends. My current focus is at the intersection of web development and Artificial Intelligence—implementing and fine-tuning models to create more impactful user tools. 
+Based in Goa, I bridge the gap between complex backend logic and high-fidelity frontends. My current focus is at the intersection of web development and Artificial Intelligence—implementing and fine-tuning models to create more impactful user tools.
 
 I value clean architecture, continuous learning, and a good cup of coffee. Let’s connect and build something that doesn't just work, but scales.`,
   subtitle: "Side Quests",
-  description2: `When I’m not coding, I’m usually surrounded by music. I’m a big fan of playing guitar, ukulele, and piano, and I love the challenge of picking up a new instrument. If I’m not playing music, I’m likely buried in a book—I enjoy everything from fiction and manga to deeper dives into philosophy and psychology. To stay active, I’m usually out on the football pitch or at the badminton court.`,
+  description2: `When I’m not coding, I’m usually surrounded by music. I play guitar, ukulele, and piano, and I love the challenge of picking up a new instrument. Otherwise I’m probably buried in a book, on the football pitch, or losing to my friends at badminton.`,
+  availability: "Open to opportunities",
+  location: "Goa, India",
+  focus: [
+    "Full-stack engineering",
+    "AI-assisted tooling",
+    "Scalable APIs",
+    "Product-minded UI",
+  ],
+  currently:
+    "Building VaultHub — a knowledge engine that answers questions from the data you feed it.",
   hobbies: {
     anime: {
-      title: "Anime (Top 10)",
+      title: "Anime",
       items: [
         "Fullmetal Alchemist",
         "Hajime no Ippo",
         "One Piece",
         "Vinland Saga",
         "Monster",
-        "Hunter x Hunter",
-        "Death Note",
-        "Gintama",
-        "Great Teacher Onizuka",
-        "Attack on Titan",
       ],
     },
     gaming: {
-      title: "Games (Top 10)",
+      title: "Games",
       items: [
         "The Witcher 3",
         "Elden Ring",
         "Red Dead Redemption 2",
-        "Doom 2016",
         "Doom Eternal",
-        "Far Cry 5",
-        "NFS Most Wanted",
-        "Total Overdose",
-        "GTA vice City",
         "Metro Exodus",
       ],
     },
     manga: {
-      title: "Manga/Manhwa (Top 10)",
+      title: "Manga / Manhwa",
       items: [
         "Berserk",
         "Kingdom",
         "Vagabond",
-        "Leviathan",
         "Tower of God",
-        "Monster",
-        "One Piece",
         "20th Century Boys",
-        "Homunculus",
-        "The Fable",
       ],
     },
   },
@@ -90,8 +85,8 @@ export const educationData: EducationData = {
       duration: "2022 - 2024",
       gpa: "8.39/10",
       highlights: [
-        "Top 10% of the class (not sure how accurate this is)",
-        "Co-ordinator, Astral Coder @ Infofest – Managed and organized a competitive coding event as part of a major tech fest. ",
+        "Top 10% of the class",
+        "Co-ordinator, Astral Coder @ Infofest – Managed and organized a competitive coding event as part of a major tech fest.",
       ],
     },
     {
@@ -101,8 +96,7 @@ export const educationData: EducationData = {
       gpa: "8.18/10",
       highlights: [
         "Top 5% of the class",
-        "created projects",
-        "got first intership at Mrinqo Technologies",
+        "Built the first full-stack projects that led to my first internship",
       ],
     },
     {
@@ -111,9 +105,8 @@ export const educationData: EducationData = {
       duration: "2016 - 2018",
       gpa: "8/10",
       highlights: [
-        "Participated in 'SOME' inter-school competitions",
-        "did Commerce",
-        "Played Guitar sometimes",
+        "Completed the commerce stream",
+        "Played guitar and took part in inter-school competitions",
       ],
     },
     {
@@ -122,9 +115,8 @@ export const educationData: EducationData = {
       duration: "2005 - 2016",
       gpa: "7.75/10",
       highlights: [
-        "Participated in 'SOME' inter-school competitions",
-        "part of the class football team",
-        "lazed around in class",
+        "Part of the class football team",
+        "Took part in inter-school competitions",
       ],
     },
   ],
@@ -141,7 +133,7 @@ export const educationData: EducationData = {
       courseName: "The Ultimate React Course 2025: React, Redux & More!",
       authorName: "Jonas Schmedtmann",
       description:
-        "Master React, Redux, Next js and modern JavaScript to build powerful web applications with this comprehensive course.",
+        "Master React, Redux, Next.js and modern JavaScript to build powerful web applications with this comprehensive course.",
       tags: ["react", "redux", "nextjs", "javascript", "web development"],
     },
     {
@@ -224,37 +216,48 @@ export const experienceData: ExperienceData[] = [
     jobDuration: "Nov 2019 - Dec 2019",
     jobTitle: "Intern",
     jobDescription:
-      "Assisted in Testing and debugging web applications, Iot devices, and mobile applications. Gained hands-on experience in testing methodologies and tools. ",
+      "Assisted in testing and debugging web applications, IoT devices, and mobile applications. Gained hands-on experience in testing methodologies and tools.",
     jobLocation: "Goa, India",
-    techStack: ["selenium"],
+    techStack: ["Selenium"],
   },
 ];
 
 export const projectData: ProjectData[] = [
   {
+    slug: "souper",
     projectImages: [
       imageIcons.sooperIconOne,
       imageIcons.sooperIconTwo,
       imageIcons.sooperIconThree,
       imageIcons.sooperIconFour,
-
     ],
     projectTitle: "Souper",
     projectDescription:
-      "Souper is a restaurant website created as a project to learn and practice CSS Grid layout. It's a frontend-only site, and all the images used were generated using various AI tools such as Leonardo AI, DALL·E, and Clipdrop.co.",
+      "A restaurant website built to learn CSS Grid end-to-end, with all imagery generated using AI tools such as Leonardo AI, DALL·E, and Clipdrop.",
+    role: "Frontend Developer · Solo project",
+    timeline: "2022",
+    caseStudy: {
+      summary:
+        "A restaurant site built to learn CSS Grid end-to-end, with a cohesive visual identity made from AI-generated assets.",
+      problem:
+        "I wanted to understand CSS Grid beyond tutorials, so I gave myself a real layout brief: a restaurant site with a menu, gallery, about page, and a strong visual identity.",
+      approach: [
+        "Built the site with semantic HTML and CSS Grid, using grid areas to keep the layout readable and responsive.",
+        "Generated the visual assets with Leonardo AI, DALL·E, and Clipdrop, then art-directed them into one cohesive restaurant brand.",
+        "Kept the project frontend-only so the focus stayed on layout, typography, and responsive composition.",
+      ],
+      highlights: [
+        "CSS Grid layout system",
+        "AI-assisted visual direction",
+        "Responsive menu and gallery pages",
+      ],
+      learned:
+        "Grid is not just a layout tool; it is a way to make a design system explicit in code. This is where I stopped fighting CSS and started composing with it.",
+    },
     techStackIcons: [
-      {
-        icon: imageIcons.htmlICon,
-        name: "HTML5",
-      },
-      {
-        icon: imageIcons.cssIcon,
-        name: "CSS3",
-      },
-      {
-        icon: imageIcons.jsIcon,
-        name: "JavaScript",
-      },
+      { icon: imageIcons.htmlICon, name: "HTML5" },
+      { icon: imageIcons.cssIcon, name: "CSS3" },
+      { icon: imageIcons.jsIcon, name: "JavaScript" },
     ],
     projectLinks: {
       live: "https://sooper-restaurant.vercel.app/",
@@ -262,6 +265,7 @@ export const projectData: ProjectData[] = [
     },
   },
   {
+    slug: "animerealm",
     projectImages: [
       imageIcons.animeRealmIconOne,
       imageIcons.animeRealmIconTwo,
@@ -272,36 +276,35 @@ export const projectData: ProjectData[] = [
     ],
     projectTitle: "AnimeRealm",
     projectDescription:
-      "Anime Realm is a web application that allows users to explore and discover anime and manga series. It features a user-friendly interface, search functionality, and detailed information about each anime/manga.it uses jikan API to fetch anime/manga data.",
+      "A full-stack anime and manga discovery app with search, details, and a responsive interface powered by the Jikan API.",
+    role: "Full-stack Developer · Solo project",
+    timeline: "2023",
+    caseStudy: {
+      summary:
+        "A full-stack anime and manga discovery app powered by the Jikan API.",
+      problem:
+        "Finding a new anime or manga usually means jumping between several sites. I wanted one searchable place with details, ratings, and discovery.",
+      approach: [
+        "Built a Node.js and Express backend with MongoDB for saved titles and search results.",
+        "Consumed the Jikan API and designed a responsive Bootstrap interface around search, details, and discovery.",
+        "Deployed the full stack on Render and iterated on loading states and empty results.",
+      ],
+      highlights: [
+        "Jikan API integration",
+        "Express + MongoDB backend",
+        "Search-first responsive UI",
+      ],
+      learned:
+        "APIs are only half the product. The other half is handling the slow, empty, and broken states gracefully.",
+    },
     techStackIcons: [
-      {
-        icon: imageIcons.htmlICon,
-        name: "HTML5",
-      },
-      {
-        icon: imageIcons.cssIcon,
-        name: "CSS3",
-      },
-      {
-        icon: imageIcons.jsIcon,
-        name: "JavaScript",
-      },
-      {
-        icon: imageIcons.mongodbIcon,
-        name: "MongoDB",
-      },
-      {
-        icon: imageIcons.expressIcon,
-        name: "Express.js",
-      },
-      {
-        icon: imageIcons.nodeJsIcon,
-        name: "Node.js",
-      },
-      {
-        icon: imageIcons.bootstrapIcon,
-        name: "Bootstrap",
-      },
+      { icon: imageIcons.htmlICon, name: "HTML5" },
+      { icon: imageIcons.cssIcon, name: "CSS3" },
+      { icon: imageIcons.jsIcon, name: "JavaScript" },
+      { icon: imageIcons.mongodbIcon, name: "MongoDB" },
+      { icon: imageIcons.expressIcon, name: "Express.js" },
+      { icon: imageIcons.nodeJsIcon, name: "Node.js" },
+      { icon: imageIcons.bootstrapIcon, name: "Bootstrap" },
     ],
     projectLinks: {
       live: "https://animerealm.onrender.com",
@@ -309,6 +312,7 @@ export const projectData: ProjectData[] = [
     },
   },
   {
+    slug: "portfolio",
     projectImages: [
       imageIcons.portfolioIconOne,
       imageIcons.portfolioIconTwo,
@@ -318,24 +322,32 @@ export const projectData: ProjectData[] = [
     ],
     projectTitle: "Portfolio",
     projectDescription:
-      "A sleek, mobile-first portfolio site featuring a homepage with quotes and news, and sections like About, Projects, Experience, Education, and Skills as app-like pages. Includes a bottom navigation bar for easy access to Info, Home, and Resume. Designed for smooth, app-style user experience",
+      "A mobile-first, app-like portfolio built around a terminal-inspired shell, a home dashboard, and folder-like sections.",
+    role: "Frontend Developer · Solo project",
+    timeline: "2025 — Present",
+    caseStudy: {
+      summary:
+        "A mobile-first, app-like portfolio built around a terminal-inspired shell.",
+      problem:
+        "Most developer portfolios are a long scroll of cards. I wanted something that felt like a small operating system: a fixed header, a home dashboard, folder-like sections, and a persistent dock.",
+      approach: [
+        "Designed a 30-column home grid with distinct panels for navigation, a playable game, live GitHub activity, and a now section.",
+        "Built reusable motion variants and a route-level page transition system while keeping the shell fixed.",
+        "Made the theme switch persistent and kept the visual language monochrome with a single phosphor accent.",
+      ],
+      highlights: [
+        "App-like navigation and shell",
+        "Responsive 30-column dashboard",
+        "Motion system with reduced-motion support",
+      ],
+      learned:
+        "A portfolio can be a product. The constraint of keeping one shell across pages forced me to think in systems rather than screens.",
+    },
     techStackIcons: [
-      {
-        icon: imageIcons.reactIcon,
-        name: "React",
-      },
-      {
-        icon: imageIcons.cssIcon,
-        name: "CSS3",
-      },
-      {
-        icon: imageIcons.typeIcon,
-        name: "TypeScript",
-      },
-      {
-        icon: imageIcons.framericon,
-        name: "Framer Motion",
-      },
+      { icon: imageIcons.reactIcon, name: "React" },
+      { icon: imageIcons.cssIcon, name: "CSS3" },
+      { icon: imageIcons.typeIcon, name: "TypeScript" },
+      { icon: imageIcons.framericon, name: "Framer Motion" },
     ],
     projectLinks: {
       live: "https://portfolio-seven-omega-20.vercel.app/",
@@ -343,6 +355,7 @@ export const projectData: ProjectData[] = [
     },
   },
   {
+    slug: "shortlist",
     projectImages: [
       imageIcons.shortlistIconOne,
       imageIcons.shortlistIconTwo,
@@ -351,28 +364,33 @@ export const projectData: ProjectData[] = [
     ],
     projectTitle: "Shortlist",
     projectDescription:
-      "Shortlist is an AI-powered resume analyzer that evaluates resumes for ATS compatibility, skill relevance, and role alignment. It extracts insights, scores key areas like formatting and keyword match, and provides actionable feedback to improve job application success—all through an intuitive, responsive interface built with Next.js and Gemini AI.",
+      "An AI-powered resume analyzer that evaluates ATS compatibility, skill relevance, and role alignment, then gives actionable feedback.",
+    role: "Full-stack Developer · Solo project",
+    timeline: "2025",
+    caseStudy: {
+      summary:
+        "An AI resume analyzer that scores ATS compatibility and gives actionable, role-aware feedback.",
+      problem:
+        "Job seekers get rejected by filters without knowing why. Resume feedback is usually generic, expensive, or disconnected from the role being applied for.",
+      approach: [
+        "Built the interface in Next.js with TypeScript and Tailwind, using Aceternity components for the upload and results experience.",
+        "Integrated Gemini AI to extract resume structure, score formatting and keyword match, and generate role-specific suggestions.",
+        "Designed the results as a readable report instead of a wall of generated text.",
+      ],
+      highlights: [
+        "Gemini-powered analysis",
+        "ATS scoring and keyword matching",
+        "Actionable, role-aware feedback",
+      ],
+      learned:
+        "AI output is only useful when it is structured. The hard part was designing the schema and the feedback loop, not calling the model.",
+    },
     techStackIcons: [
-      {
-        icon: imageIcons.nextIcon,
-        name: "NextJs",
-      },
-      {
-        icon: imageIcons.typeIcon,
-        name: "TypeScript",
-      },
-      {
-        icon: imageIcons.tailwindIcon,
-        name: "Tailwind",
-      },
-      {
-        icon: imageIcons.aceternityIcon,
-        name: "Aceternity",
-      },
-      {
-        icon: imageIcons.geminiIcon,
-        name: "Gemini",
-      },
+      { icon: imageIcons.nextIcon, name: "NextJs" },
+      { icon: imageIcons.typeIcon, name: "TypeScript" },
+      { icon: imageIcons.tailwindIcon, name: "Tailwind" },
+      { icon: imageIcons.aceternityIcon, name: "Aceternity" },
+      { icon: imageIcons.geminiIcon, name: "Gemini" },
     ],
     projectLinks: {
       live: "https://airesume-beta-two.vercel.app/",
@@ -380,6 +398,7 @@ export const projectData: ProjectData[] = [
     },
   },
   {
+    slug: "blueprint",
     projectImages: [
       imageIcons.blueprintIconOne,
       imageIcons.blueprintIconTwo,
@@ -388,48 +407,38 @@ export const projectData: ProjectData[] = [
     ],
     projectTitle: "Blueprint",
     projectDescription:
-      "Blueprint is a full-stack project management application that helps teams visualize workflows, track tasks, and hit milestones. Built with Next.js, Node.js, and AWS (Amplify, EC2, RDS, Cognito, S3), it features a responsive UI with Material UI + Tailwind, Redux Toolkit for state management, and Prisma ORM for type-safe database queries—all designed to turn complex projects into clear, collaborative blueprints.",
+      "A full-stack project management app for visualizing workflows, tracking tasks, and hitting milestones, built with Next.js, Prisma, PostgreSQL, and AWS.",
+    role: "Full-stack Developer · Team project",
+    timeline: "2025 — Present",
+    caseStudy: {
+      summary:
+        "A full-stack project management app for visualizing workflows, tasks, and milestones.",
+      problem:
+        "Small teams often run projects across scattered docs and chat threads. Blueprint needed one clear source of truth for work, ownership, and progress.",
+      approach: [
+        "Built the frontend in Next.js with TypeScript, Material UI, Tailwind, and Redux Toolkit.",
+        "Designed the backend with Node.js, Express, Prisma, and PostgreSQL for type-safe queries and predictable data relationships.",
+        "Deployed on AWS with Amplify, EC2, RDS, Cognito, and S3, and iterated on the workflow and milestone views.",
+      ],
+      highlights: [
+        "Next.js + Redux Toolkit frontend",
+        "Prisma and PostgreSQL data layer",
+        "AWS deployment and authentication",
+      ],
+      learned:
+        "The database schema is the product. Getting relationships and permissions right early made every screen easier to build.",
+    },
     techStackIcons: [
-      {
-        icon: imageIcons.nextIcon,
-        name: "NextJs",
-      },
-      {
-        icon: imageIcons.typeIcon,
-        name: "TypeScript",
-      },
-      {
-        icon: imageIcons.tailwindIcon,
-        name: "Tailwind",
-      },
-      {
-        icon: imageIcons.nodeJsIcon,
-        name: "NodeJs",
-      },
-      {
-        icon: imageIcons.reduxIcon,
-        name: "Redux",
-      },
-      {
-        icon: imageIcons.expressIcon,
-        name: "ExpressJs",
-      },
-      {
-        icon: imageIcons.muiIcon,
-        name: "Material UI",
-      },
-      {
-        icon: imageIcons.prismaIcon,
-        name: "Prisma",
-      },
-      {
-        icon: imageIcons.postgreIcon,
-        name: "PostgreSQL",
-      },
-      {
-        icon: imageIcons.awsIcon,
-        name: "AWS",
-      },
+      { icon: imageIcons.nextIcon, name: "NextJs" },
+      { icon: imageIcons.typeIcon, name: "TypeScript" },
+      { icon: imageIcons.tailwindIcon, name: "Tailwind" },
+      { icon: imageIcons.nodeJsIcon, name: "NodeJs" },
+      { icon: imageIcons.reduxIcon, name: "Redux" },
+      { icon: imageIcons.expressIcon, name: "ExpressJs" },
+      { icon: imageIcons.muiIcon, name: "Material UI" },
+      { icon: imageIcons.prismaIcon, name: "Prisma" },
+      { icon: imageIcons.postgreIcon, name: "PostgreSQL" },
+      { icon: imageIcons.awsIcon, name: "AWS" },
     ],
     projectLinks: {
       live: "https://main.d1zew6conjh9dq.amplifyapp.com/",
@@ -443,274 +452,295 @@ export const skillsData: SkillsData = {
     {
       title: "React",
       icon: imageIcons.reactIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 75,
-      },
+      category: "frontend",
+      status: "core",
       description:
-        "React is a popular JavaScript library used to build user interfaces. Developed by Meta, it emphasizes component-based architecture and efficient UI updates.",
-      highlights: ["Context Api", "State Management", "React Hooks"],
+        "I build typed, component-driven interfaces with hooks, context, and clean API boundaries. Used across Blueprint, Shortlist, and this portfolio.",
+      highlights: [
+        "Component architecture",
+        "Context API",
+        "State management",
+        "React Hooks",
+      ],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "Shortlist", href: "/projects/shortlist" },
+        { label: "Portfolio", href: "/projects/portfolio" },
+      ],
       moreInfoLink: "https://reactjs.org/",
     },
     {
-      title: "Bootstrap",
-      icon: imageIcons.bootstrapIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 80,
-      },
+      title: "TypeScript",
+      icon: imageIcons.typeIcon,
+      category: "frontend",
+      status: "core",
       description:
-        "Bootstrap is a CSS framework for building responsive websites quickly using a grid system and pre-designed components.",
-      highlights: ["Grid System", "Utility Classes", "Responsive Layout"],
-      moreInfoLink: "https://getbootstrap.com/",
-    },
-    {
-      title: "Material UI",
-      icon: imageIcons.muiIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
-      description:
-        "Material UI is a React component library that follows Google's Material Design, providing reusable and customizable UI components.",
-      highlights: ["Components", "Theming", "Accessibility"],
-      moreInfoLink: "https://mui.com/",
-    },
-    {
-      title: "Framer Motion",
-      icon: imageIcons.framericon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
-      description:
-        "Framer Motion is a powerful animation library for React that enables smooth, interactive animations and transitions with minimal effort.",
-      highlights: ["Animations", "Transitions", "Gestures"],
-      moreInfoLink: "https://motion.dev/",
+        "I use TypeScript to make data shapes explicit across the frontend and backend, from API contracts to component props.",
+      highlights: [
+        "Type safety",
+        "Interfaces",
+        "Generics",
+        "Discriminated unions",
+      ],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "Shortlist", href: "/projects/shortlist" },
+        { label: "Portfolio", href: "/projects/portfolio" },
+      ],
+      moreInfoLink: "https://www.typescriptlang.org/",
     },
     {
       title: "Tailwind CSS",
       icon: imageIcons.tailwindIcon,
-      proficiency: {
-        level: "Advanced",
-        percentage: 85,
-      },
+      category: "frontend",
+      status: "core",
       description:
-        "Tailwind CSS is a utility-first framework that lets you build modern, responsive layouts quickly using atomic classes directly in your markup.",
-      highlights: ["Utility Classes", "Customization", "Responsive Design"],
+        "I build responsive layouts quickly with utility classes, then extract patterns once a component earns its own abstraction.",
+      highlights: ["Responsive design", "Design tokens", "Custom themes"],
+      usedIn: [
+        { label: "Shortlist", href: "/projects/shortlist" },
+        { label: "Blueprint", href: "/projects/blueprint" },
+      ],
       moreInfoLink: "https://tailwindcss.com/",
     },
     {
       title: "JavaScript",
       icon: imageIcons.jsIcon,
-      proficiency: {
-        level: "Intermediate`",
-        percentage: 70,
-      },
+      category: "frontend",
+      status: "core",
       description:
-        "JavaScript is a versatile programming language used to create interactive web pages. It runs in browsers and powers client-side logic.",
-      highlights: ["ES6+", "DOM Manipulation", "Asynchronous Programming"],
+        "I write modern ES6+ JavaScript for interactive interfaces and Node services, with a focus on async flows and readable state.",
+      highlights: [
+        "ES6+",
+        "DOM manipulation",
+        "Asynchronous programming",
+      ],
+      usedIn: [
+        { label: "Souper", href: "/projects/souper" },
+        { label: "AnimeRealm", href: "/projects/animerealm" },
+      ],
       moreInfoLink: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    },
-    {
-      title: "TypeScript",
-      icon: imageIcons.typeIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 65,
-      },
-      description:
-        "TypeScript is a superset of JavaScript that adds static typing. It helps catch bugs early and improves code readability and maintainability.",
-      highlights: ["Type Safety", "Interfaces", "Generics"],
-      moreInfoLink: "https://www.typescriptlang.org/",
     },
     {
       title: "Next.js",
       icon: imageIcons.nextIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 60,
-      },
+      category: "frontend",
+      status: "comfortable",
       description:
-        "Next.js is a React framework that supports server-side rendering, static site generation, and full-stack development with built-in API routes.",
-      highlights: ["File-based Routing", "SSR/SSG", "API Routes"],
+        "I build full-stack React apps with file-based routing, server rendering, and API routes.",
+      highlights: ["File-based routing", "SSR / SSG", "API routes"],
+      usedIn: [
+        { label: "Shortlist", href: "/projects/shortlist" },
+        { label: "Blueprint", href: "/projects/blueprint" },
+      ],
       moreInfoLink: "https://nextjs.org/",
+    },
+    {
+      title: "Bootstrap",
+      icon: imageIcons.bootstrapIcon,
+      category: "frontend",
+      status: "comfortable",
+      description:
+        "I use Bootstrap's grid and components when a project needs a familiar, fast responsive foundation.",
+      highlights: ["Grid system", "Utility classes", "Responsive layout"],
+      usedIn: [{ label: "AnimeRealm", href: "/projects/animerealm" }],
+      moreInfoLink: "https://getbootstrap.com/",
+    },
+    {
+      title: "Material UI",
+      icon: imageIcons.muiIcon,
+      category: "frontend",
+      status: "comfortable",
+      description:
+        "I use MUI to build accessible, themeable interfaces, especially when a product needs a mature component system.",
+      highlights: ["Components", "Theming", "Accessibility"],
+      usedIn: [{ label: "Blueprint", href: "/projects/blueprint" }],
+      moreInfoLink: "https://mui.com/",
+    },
+    {
+      title: "Framer Motion",
+      icon: imageIcons.framericon,
+      category: "frontend",
+      status: "comfortable",
+      description:
+        "I use motion to make interface state changes legible—page transitions, reveals, and micro-interactions that respect reduced motion.",
+      highlights: ["Animations", "Transitions", "Gestures"],
+      usedIn: [{ label: "Portfolio", href: "/projects/portfolio" }],
+      moreInfoLink: "https://motion.dev/",
     },
     {
       title: "Redux",
       icon: imageIcons.reduxIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 60,
-      },
+      category: "frontend",
+      status: "comfortable",
       description:
-        "Redux is a state management library for JavaScript applications, often used with React. It centralizes application state and enables predictable state updates through actions and reducers.",
+        "I use Redux Toolkit for predictable shared state in larger applications where server and UI state need clear boundaries.",
       highlights: ["Actions", "Reducers", "Store"],
+      usedIn: [{ label: "Blueprint", href: "/projects/blueprint" }],
       moreInfoLink: "https://redux.js.org/",
-    }
+    },
   ],
-
   backEndData: [
     {
       title: "Node.js",
       icon: imageIcons.nodeJsIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
+      category: "backend",
+      status: "core",
       description:
-        "Node.js is an open-source, cross-platform, JavaScript runtime environment that executes JavaScript code outside a web browser. It allows developers to use JavaScript to write server-side code.",
+        "I build API services and tooling with Node.js, focusing on clear module boundaries and predictable async behavior.",
       highlights: ["Express.js", "RESTful APIs", "Middleware"],
+      usedIn: [
+        { label: "AnimeRealm", href: "/projects/animerealm" },
+        { label: "Blueprint", href: "/projects/blueprint" },
+      ],
       moreInfoLink: "https://nodejs.org/",
     },
     {
       title: "Express.js",
       icon: imageIcons.expressIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
+      category: "backend",
+      status: "comfortable",
       description:
-        "Express.js is a minimal and flexible Node.js web framework that provides a robust set of features for building RESTful APIs and web applications.",
-      highlights: ["Routing", "Middleware", "API Design"],
+        "I design REST APIs with Express, including validation, middleware, and error handling that stays readable as the app grows.",
+      highlights: ["Routing", "Middleware", "API design"],
+      usedIn: [
+        { label: "AnimeRealm", href: "/projects/animerealm" },
+        { label: "Blueprint", href: "/projects/blueprint" },
+      ],
       moreInfoLink: "https://expressjs.com/",
     },
     {
       title: "Python",
       icon: imageIcons.pythonIcon,
-      proficiency: {
-        level: "Beginner",
-        percentage: 50,
-      },
+      category: "backend",
+      status: "exploring",
       description:
-        "Python is a high-level, interpreted programming language known for its readability and versatility. It's widely used in web development, data science, automation, and more.",
-      highlights: ["FastApi", "LangChain", "Pandas", "Playwright"],
+        "I'm using Python for AI experiments, scripting, and evaluating models—currently with FastAPI, LangChain, Pandas, and Playwright.",
+      highlights: ["FastAPI", "LangChain", "Pandas", "Playwright"],
       moreInfoLink: "https://www.python.org/",
     },
   ],
   databaseData: [
     {
+      title: "PostgreSQL",
+      icon: imageIcons.postgreIcon,
+      category: "database",
+      status: "core",
+      description:
+        "I model relational data with PostgreSQL and Prisma, using indexes and constraints to keep queries fast and behavior predictable.",
+      highlights: ["SQL queries", "Data modeling", "Indexing"],
+      usedIn: [{ label: "Blueprint", href: "/projects/blueprint" }],
+      moreInfoLink: "https://www.postgresql.org/",
+    },
+    {
       title: "MongoDB",
       icon: imageIcons.mongodbIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 65,
-      },
+      category: "database",
+      status: "comfortable",
       description:
-        "MongoDB is a NoSQL database that uses a document-oriented data model. It stores data in flexible, JSON-like documents, making it easy to work with unstructured data.",
-      highlights: ["Data Modeling", "Aggregation Framework", "Indexing"],
+        "I model document data with MongoDB and Mongoose, choosing embedding or references deliberately rather than by default.",
+      highlights: ["Data modeling", "Aggregation framework", "Indexing"],
+      usedIn: [{ label: "AnimeRealm", href: "/projects/animerealm" }],
       moreInfoLink: "https://www.mongodb.com/",
     },
     {
       title: "Firebase",
       icon: imageIcons.firebaseIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 65,
-      },
+      category: "database",
+      status: "comfortable",
       description:
-        "Firebase is a backend-as-a-service platform by Google offering tools like authentication, databases, hosting, and analytics for building web and mobile apps.",
+        "I use Firebase Auth, Firestore, and Hosting for small products that need a reliable backend without managing infrastructure.",
       highlights: ["Authentication", "Firestore", "Hosting"],
       moreInfoLink: "https://firebase.google.com/",
     },
     {
       title: "Supabase",
       icon: imageIcons.supabaseIcon,
-      proficiency: {
-        level: "Beginner",
-        percentage: 55,
-      },
+      category: "database",
+      status: "exploring",
       description:
-        "Supabase is an open-source Firebase alternative that provides authentication, PostgreSQL database, real-time updates, and edge functions for building full-stack apps.",
+        "I'm exploring Supabase for Postgres-backed products that need auth, realtime updates, and edge functions in one place.",
       highlights: ["PostgreSQL", "Auth", "Realtime DB"],
       moreInfoLink: "https://supabase.com/",
-    },
-    {
-      title: "PostgreSQL",
-      icon: imageIcons.postgreIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
-      description:
-        "PostgreSQL is a powerful, open-source relational database system known for its robustness, extensibility, and standards compliance. It supports advanced data types and performance optimization features.",
-      highlights: ["SQL Queries", "Data Modeling", "Indexing"],
-      moreInfoLink: "https://www.postgresql.org/",
     },
   ],
   otherToolsData: [
     {
       title: "Git",
       icon: imageIcons.gitIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 65,
-      },
+      category: "tools",
+      status: "core",
       description:
-        "Git is a distributed version control system that allows developers to track changes in their codebase, collaborate with others, and manage different versions of their projects.",
-      highlights: ["Version Control", "Branching", "Merging"],
+        "I use Git for version control, branching, and clean change history—including conventional commits and focused pull requests.",
+      highlights: ["Version control", "Branching", "Merging"],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "Portfolio", href: "/projects/portfolio" },
+      ],
       moreInfoLink: "https://git-scm.com/",
     },
     {
       title: "GitHub",
       icon: imageIcons.githubIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
+      category: "tools",
+      status: "core",
       description:
-        "GitHub is a web-based platform for version control using Git. It allows for code hosting, collaboration, issue tracking, and CI/CD workflows.",
-      highlights: ["Repositories", "Pull Requests", "Actions"],
+        "I use GitHub for code hosting, pull requests, issue tracking, and Actions-based automation.",
+      highlights: ["Repositories", "Pull requests", "Actions"],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "Portfolio", href: "/projects/portfolio" },
+      ],
       moreInfoLink: "https://github.com/",
     },
     {
       title: "Postman",
       icon: imageIcons.postmanIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 75,
-      },
+      category: "tools",
+      status: "comfortable",
       description:
-        "Postman is an API client that simplifies building, testing, and debugging RESTful APIs through a powerful and user-friendly interface.",
-      highlights: ["API Testing", "Collections", "Environment Variables"],
+        "I use Postman to test APIs, document requests, and debug integration issues before they reach the UI.",
+      highlights: ["API testing", "Collections", "Environment variables"],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "AnimeRealm", href: "/projects/animerealm" },
+      ],
       moreInfoLink: "https://www.postman.com/",
-    },
-
-    {
-      title: "Docker",
-      icon: imageIcons.dockerIcon,
-      proficiency: {
-        level: "Beginner",
-        percentage: 50,
-      },
-      description:
-        "Docker is a platform that enables developers to build, deploy, and run applications using containers for consistency across environments.",
-      highlights: ["Containers", "Images", "Dockerfile"],
-      moreInfoLink: "https://www.docker.com/",
     },
     {
       title: "Figma",
       icon: imageIcons.figmaIcon,
-      proficiency: {
-        level: "Intermediate",
-        percentage: 70,
-      },
+      category: "tools",
+      status: "comfortable",
       description:
-        "Figma is a cloud-based design tool used for UI/UX design and collaboration. It enables real-time teamwork and prototyping.",
-      highlights: ["UI Design", "Prototyping", "Team Collaboration"],
+        "I use Figma to translate product ideas into layouts, component states, and responsive breakpoints before writing code.",
+      highlights: ["UI design", "Prototyping", "Team collaboration"],
+      usedIn: [
+        { label: "Blueprint", href: "/projects/blueprint" },
+        { label: "Shortlist", href: "/projects/shortlist" },
+      ],
       moreInfoLink: "https://figma.com/",
+    },
+    {
+      title: "Docker",
+      icon: imageIcons.dockerIcon,
+      category: "tools",
+      status: "exploring",
+      description:
+        "I'm learning to containerize services and keep development environments reproducible with Docker.",
+      highlights: ["Containers", "Images", "Dockerfile"],
+      moreInfoLink: "https://www.docker.com/",
     },
     {
       title: "AWS",
       icon: imageIcons.awsIcon,
-      proficiency: {
-        level: "Beginner",
-        percentage: 50,
-      },
+      category: "tools",
+      status: "exploring",
       description:
-        "Amazon Web Services (AWS) is a comprehensive cloud computing platform offering a wide range of services for computing, storage, databases, and more.",
+        "I'm exploring AWS through Blueprint's deployment: Amplify, EC2, RDS, Cognito, and S3.",
       highlights: ["EC2", "S3", "RDS", "Amplify"],
+      usedIn: [{ label: "Blueprint", href: "/projects/blueprint" }],
       moreInfoLink: "https://aws.amazon.com/",
-    }
+    },
   ],
 };

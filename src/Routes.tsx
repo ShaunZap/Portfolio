@@ -2,6 +2,7 @@ import AboutComp from "./components/AboutComp";
 import EducationComp from "./components/EducationComp";
 import ExperienceComp from "./components/ExperienceComp";
 import MainContentBody from "./components/MainContentBody";
+import ProjectDetailComp from "./components/ProjectDetailComp";
 import ProjectsComp from "./components/ProjectsComp";
 import SkillsComp from "./components/SkillsComp";
 

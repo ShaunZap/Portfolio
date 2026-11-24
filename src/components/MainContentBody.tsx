@@ -1,14 +1,14 @@
 import Sections from "./Sections";
-import Quotes from "./sub-components/Quotes";
 import NowSection from "./sub-components/NowSection";
-import "../styles/MainContentStyle.css";
+import GitHubPanel from "./sub-components/GitHubPanel";
 import FlappyBird from "./sub-components/FlappyBird";
+import "../styles/MainContentStyle.css";
 
 function MainContentBody() {
   return (
     <div className="main-content-layout">
-      <div className="quotes-component">
-        <Quotes />
+      <div className="github-component">
+        <GitHubPanel />
       </div>
       <div className="game-component">
         <FlappyBird />

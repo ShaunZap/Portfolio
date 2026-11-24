@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import AboutComp from "../components/AboutComp";
 import { AboutData } from "../Data/Data";
 import { describe, it, expect } from "vitest";
@@ -19,28 +19,38 @@ describe("AboutComp", () => {
   it("renders the main description", () => {
     render(<AboutComp />);
     expect(screen.getByTestId("about-desc")).toHaveTextContent(
-      "Hey there, I'm Shaun Barreto"
+      AboutData.description.split("\n\n")[0]
     );
   });
 
- it("renders the hobbies subtitle and description", () => {
-  render(<AboutComp />);  
-  expect(screen.getByText(/Side Quests/i)).toBeInTheDocument();  
-  expect(screen.getByTestId("hobbie-desc")).toHaveTextContent(
-    'When I’m not battling bugs or explaining to people that "React" is not just an emotional state'
-  );
-});
-
-  it("renders all hobby categories and items", () => {
+  it("renders the hobbies subtitle and description", () => {
     render(<AboutComp />);
+    expect(screen.getByText(/Side Quests/i)).toBeInTheDocument();
+    expect(screen.getByTestId("hobbie-desc")).toHaveTextContent(
+      AboutData.description2
+    );
+  });
+
+  it("renders every hobby category and its five picks", () => {
+    render(<AboutComp />);
+
     Object.values(AboutData.hobbies).forEach((category) => {
+      fireEvent.click(screen.getByRole("tab", { name: category.title }));
+
       expect(screen.getByText(category.title)).toBeInTheDocument();
       category.items.forEach((item, index) => {
         const testId = `hobby-${item}-${index}-${category.title}`;
-        const el = screen.getByTestId(testId);
-        expect(el).toBeInTheDocument();
-        expect(el).toHaveTextContent(item);
+        const element = screen.getByTestId(testId);
+        expect(element).toBeInTheDocument();
+        expect(element).toHaveTextContent(item);
       });
     });
+  });
+
+  it("shows the availability, location, and currently building card", () => {
+    render(<AboutComp />);
+    expect(screen.getByText(AboutData.availability)).toBeInTheDocument();
+    expect(screen.getByText(AboutData.location)).toBeInTheDocument();
+    expect(screen.getByText(AboutData.currently)).toBeInTheDocument();
   });
 });

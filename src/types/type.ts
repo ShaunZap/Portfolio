@@ -1,12 +1,18 @@
+export type SkillStatus = "core" | "comfortable" | "exploring";
+
+export type SkillProjectRef = {
+  label: string;
+  href: string;
+};
+
 export type Skill = {
   title: string;
   icon: string;
-  proficiency: {
-    level: string;
-    percentage: number;
-  };
+  category: "frontend" | "backend" | "database" | "tools";
+  status: SkillStatus;
   description: string;
   highlights: string[];
+  usedIn?: SkillProjectRef[];
   moreInfoLink: string;
 };
 
@@ -17,10 +23,22 @@ export type SkillsData = {
   otherToolsData: Skill[];
 };
 
+export type CaseStudy = {
+  summary: string;
+  problem: string;
+  approach: string[];
+  highlights: string[];
+  learned: string;
+};
+
 export type ProjectData = {
+  slug: string;
   projectImages: string[];
   projectTitle: string;
   projectDescription: string;
+  role: string;
+  timeline: string;
+  caseStudy: CaseStudy;
   techStackIcons: {
     icon: string;
     name: string;
@@ -41,6 +59,10 @@ export type AboutDatas = {
   description: string;
   subtitle: string;
   description2: string;
+  availability: string;
+  location: string;
+  focus: string[];
+  currently: string;
   hobbies: {
     anime: HobbyCategory;
     gaming: HobbyCategory;
@@ -84,18 +106,4 @@ export type ExperienceData = {
   jobDescription: string;
   jobLocation: string;
   techStack: string[];
-};
-
-export type Article = {
-  title: string;
-  description: string;
-  image: string;
-  publishedAt: string;
-  url: string;
-};
-
-export type Quote = {
-  id: number;
-  quote: string;
-  author: string;
 };
