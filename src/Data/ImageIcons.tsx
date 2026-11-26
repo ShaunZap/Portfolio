@@ -1,8 +1,4 @@
 import profilePic from "../assets/images/miscellaneous/profilePic.png";
-import goaUniIcon from "../assets/images/institutionIcons/goauni.svg";
-import rosaryBcaIcon from "../assets/images/institutionIcons/rosarybca.svg";
-import rosaryHscIcon from "../assets/images/institutionIcons/rosary.svg";
-import perpetualIcon from "../assets/images/institutionIcons/perpetual.svg";
 
 // tech icons
 import htmlICon from "../assets/images/techIcons/html.svg";
@@ -34,7 +30,6 @@ import prismaIcon from "../assets/images/techIcons/prisma-orm.svg";
 import reduxIcon from "../assets/images/techIcons/redux.svg";
 
 // miscellaneous icons
-import institutionICon from "../assets/images/miscellaneous/institution.svg";
 import toolICon from "../assets/images/webdevIcons/tools.svg";
 import briefcaseIcon from "../assets/images/miscellaneous/briefcase.svg";
 import userICon from "../assets/images/miscellaneous/user.svg";
@@ -77,12 +72,6 @@ import blueprintIconFour from "../assets/images/projectIcons/blueprint-4.png";
 export const imageIcons = {
   profilePic,
 
-  // institution icons
-  goaUniIcon,
-  rosaryBcaIcon,
-  perpetualIcon,
-  rosaryHscIcon,
-
   // tech icons
   aceternityIcon,
   geminiIcon,
@@ -116,7 +105,6 @@ export const imageIcons = {
   userICon,
   codeICon,
   toolICon,
-  institutionICon,
   briefcaseIcon,
 
   // project images

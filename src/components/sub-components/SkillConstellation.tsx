@@ -15,34 +15,34 @@ type SkillConstellationProps = {
   onSelectSkill: (skill: Skill) => void;
 };
 
-const CENTER = { x: 500, y: 280 };
+const CENTER = { x: 500, y: 310 };
 
 const CATEGORY_POSITIONS: Record<SkillCategoryKey, { x: number; y: number }> = {
-  frontend: { x: 500, y: 92 },
-  backend: { x: 850, y: 280 },
-  database: { x: 500, y: 468 },
-  tools: { x: 150, y: 280 },
+  frontend: { x: 500, y: 100 },
+  backend: { x: 860, y: 310 },
+  database: { x: 500, y: 510 },
+  tools: { x: 140, y: 310 },
 };
 
 const SKILL_POSITIONS: Record<string, { x: number; y: number }> = {
-  React: { x: 360, y: 42 },
-  TypeScript: { x: 500, y: 28 },
-  "Tailwind CSS": { x: 640, y: 42 },
-  "Node.js": { x: 930, y: 170 },
-  "Express.js": { x: 948, y: 280 },
-  Python: { x: 930, y: 390 },
-  PostgreSQL: { x: 360, y: 518 },
-  MongoDB: { x: 500, y: 534 },
-  Firebase: { x: 640, y: 518 },
-  Git: { x: 70, y: 170 },
-  Docker: { x: 52, y: 280 },
-  Figma: { x: 70, y: 390 },
+  React: { x: 350, y: 50 },
+  TypeScript: { x: 500, y: 36 },
+  "Tailwind CSS": { x: 650, y: 50 },
+  "Node.js": { x: 922, y: 185 },
+  "Express.js": { x: 936, y: 310 },
+  Python: { x: 922, y: 435 },
+  PostgreSQL: { x: 350, y: 542 },
+  MongoDB: { x: 500, y: 556 },
+  Firebase: { x: 650, y: 542 },
+  Git: { x: 78, y: 185 },
+  Docker: { x: 62, y: 310 },
+  Figma: { x: 78, y: 435 },
 };
 
 function positionStyle(position: { x: number; y: number }) {
   return {
     left: `${position.x / 10}%`,
-    top: `${position.y / 5.6}%`,
+    top: `${position.y / 6.2}%`,
   };
 }
 
@@ -67,7 +67,7 @@ const SkillConstellation = ({
       onMouseLeave={() => setHoveredCategory(null)}
     >
       <svg
-        viewBox="0 0 1000 560"
+        viewBox="0 0 1000 620"
         preserveAspectRatio="none"
         className="skill-constellation-lines"
         aria-hidden="true"
@@ -137,7 +137,7 @@ const SkillConstellation = ({
             onFocus={() => setHoveredCategory(key)}
             aria-pressed={activeCategory === key}
           >
-            <Icon size={15} strokeWidth={1.5} aria-hidden="true" />
+            <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
             {meta.shortLabel}
           </button>
         );
@@ -179,6 +179,24 @@ const SkillConstellation = ({
         place="top"
         className="skill-node-tooltip"
       />
+
+      <div
+        className="skill-constellation-legend"
+        aria-label="Skill status legend"
+      >
+        <span className="legend-core">
+          <i aria-hidden="true" />
+          Core
+        </span>
+        <span className="legend-comfortable">
+          <i aria-hidden="true" />
+          Comfortable
+        </span>
+        <span className="legend-exploring">
+          <i aria-hidden="true" />
+          Exploring
+        </span>
+      </div>
 
       <p className="skill-constellation-hint">
         Hover a branch. Click a node to filter the evidence below.

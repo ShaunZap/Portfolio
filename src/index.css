@@ -3,8 +3,27 @@
   margin: 0;
   padding: 0;
 }
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 :root {
-  background-color: #222222;
-  color: aliceblue;
+  background-color: var(--color-brand-1400, #0b0b11);
+  color: var(--color-brand-700, #c8c8c8);
   font-family: "Alumni Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+button,
+input {
+  font-family: inherit;
 }

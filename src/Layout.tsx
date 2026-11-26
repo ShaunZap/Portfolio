@@ -1,6 +1,11 @@
 // Layout.tsx
+import { useEffect, useRef, useState } from "react";
 import NotificationPanel from "./components/NotificationPanel";
 import Footer from "./components/Footer";
+import RouteMeta from "./components/RouteMeta";
+import CommandPalette from "./components/sub-components/CommandPalette";
+import SoundProvider from "./components/sub-components/SoundProvider";
+import MusicProvider from "./components/sub-components/MusicProvider";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { routeList } from "./Routes";
 import "./styles/LayoutStyle.css";
@@ -29,6 +34,7 @@ const PageTransitionOverlay = () => {
         transformOrigin: "top",
         backgroundColor: "var(--color-brand-1400)", // or use a brand color
         zIndex: 9999,
+        pointerEvents: "none",
       }}
     />
   );
@@ -37,6 +43,27 @@ const PageTransitionOverlay = () => {
 const Layout = () => {
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
+  const [commandOpen, setCommandOpen] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    contentRef.current?.scrollTo?.({ top: 0 });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      } else if (event.key === "Escape") {
+        setCommandOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const transitionProps = shouldReduceMotion
     ? {
         initial: { opacity: 1 },
@@ -47,37 +74,46 @@ const Layout = () => {
     : pageTransition;
 
   return (
-    <div className="layout">
-      <div className="notification-panel">
-        <NotificationPanel />
-      </div>
+    <SoundProvider>
+      <MusicProvider>
+        <div className="layout">
+        <RouteMeta />
 
-      <div className="main-content">
-        <AnimatePresence mode="wait">
+        <header className="notification-panel">
+          <NotificationPanel onOpenCommandPalette={() => setCommandOpen(true)} />
+        </header>
+
+        <main className="main-content" ref={contentRef}>
           {!shouldReduceMotion && (
             <PageTransitionOverlay key={`overlay-${location.pathname}`} />
           )}
 
-          <Routes location={location} key={location.pathname}>
-            {routeList.map(({ path, element }, index) => (
-              <Route
-                key={index}
-                path={path}
-                element={
-                  <motion.div {...transitionProps} style={{ height: "100%" }}>
-                    {element}
-                  </motion.div>
-                }
-              />
-            ))}
-          </Routes>
-        </AnimatePresence>
-      </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              {...transitionProps}
+              style={{ height: "100%" }}
+            >
+              <Routes location={location}>
+                {routeList.map(({ path, element }) => (
+                  <Route key={path} path={path} element={element} />
+                ))}
+              </Routes>
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      <div className="footer">
-        <Footer />
-      </div>
-    </div>
+        <footer className="footer">
+          <Footer />
+        </footer>
+
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+        />
+        </div>
+      </MusicProvider>
+    </SoundProvider>
   );
 };
 

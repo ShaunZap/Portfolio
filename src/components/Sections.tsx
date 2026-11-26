@@ -1,23 +1,54 @@
 import { Link } from "react-router-dom";
-import { div as MDiv } from "motion/react-client";
-import "../styles/Sections.css";
+import { ArrowUpRight } from "lucide-react";
 import { sectionLinks } from "../Data/Data";
+import "../styles/Sections.css";
+
+const sectionMotion: Record<string, string> = {
+  About: "float",
+  Projects: "slide",
+  Experience: "bob",
+  Education: "tilt",
+  Skills: "spin",
+};
+
 const Sections = () => {
   return (
-    <div className="section-layout">
-      {sectionLinks.map((data, index) => (
-        <MDiv
-          whileHover={{ scale: 0.9 }}
-          className="section-container "
-          key={index}
-        >
-          <Link to={data.link} className="section-link" aria-label={data.name}>
-            <data.icon size={40} strokeWidth={1} />
+    <nav className="section-layout" aria-label="Section launcher">
+      {sectionLinks.map((data, index) => {
+        const Icon = data.icon;
+        const motion = sectionMotion[data.name] ?? "float";
+
+        return (
+          <Link
+            key={data.link}
+            to={data.link}
+            className="section-card"
+            aria-label={data.name}
+          >
+            <span className="section-card-top" aria-hidden="true">
+              <span className="section-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <ArrowUpRight
+                className="section-arrow"
+                size={16}
+                strokeWidth={1.5}
+              />
+            </span>
+
+            <span
+              className={`section-icon-well is-${motion}`}
+              aria-hidden="true"
+            >
+              <Icon className="section-icon" size={30} strokeWidth={1} />
+            </span>
+
+            <span className="section-name">{data.name}</span>
+            <span className="section-sweep" aria-hidden="true" />
           </Link>
-          <div className="section-name">{data.name}</div>
-        </MDiv>
-      ))}
-    </div>
+        );
+      })}
+    </nav>
   );
 };
 

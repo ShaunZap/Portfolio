@@ -12,23 +12,23 @@ vi.mock("../components/sub-components/GitHubPanel", () => ({
   default: () => <div data-testid="github-component">GitHub</div>,
 }));
 
-vi.mock("../components/sub-components/FlappyBird", () => ({
+vi.mock("../components/sub-components/ChopperGame", () => ({
   __esModule: true,
-  default: () => <div data-testid="game-component">FlappyBird</div>,
+  default: () => <div data-testid="game-component">ChopperGame</div>,
 }));
 
-vi.mock("../components/sub-components/NowSection", () => ({
+vi.mock("../components/sub-components/MusicPlayer", () => ({
   __esModule: true,
-  default: () => <div data-testid="now-component">Now</div>,
+  default: () => <div data-testid="music-component">Music</div>,
 }));
 
 describe("MainContentBody", () => {
-  it("renders the GitHub panel, game, sections, and now section", () => {
+  it("renders the GitHub panel, game, sections, and music player", () => {
     render(<MainContentBody />);
 
     expect(screen.getByTestId("github-component")).toBeInTheDocument();
     expect(screen.getByTestId("game-component")).toBeInTheDocument();
     expect(screen.getByTestId("sections-component")).toBeInTheDocument();
-    expect(screen.getByTestId("now-component")).toBeInTheDocument();
+    expect(screen.getByTestId("music-component")).toBeInTheDocument();
   });
 });

@@ -1,43 +1,53 @@
 import { render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vitest } from "vitest";
 import ProjectsComp from "../components/ProjectsComp";
 import { projectData } from "../Data/Data";
 
+const renderProjects = () =>
+  render(
+    <MemoryRouter>
+      <ProjectsComp />
+    </MemoryRouter>
+  );
+
 describe("ProjectsComp", () => {
   it("renders the ReusableTitle", () => {
-    render(<ProjectsComp />);
+    renderProjects();
     expect(screen.getByTestId("reusable-title")).toHaveTextContent("Projects");
   });
 
-  it("renders all projects with title, description, tech stack and links", () => {
-  render(<ProjectsComp />);
+  it("renders all projects with title, description, stack, and links", () => {
+    renderProjects();
 
-  // Use a better way to find cards: identify the cards themselves
-  const projectCards = document.querySelectorAll(".project-card");
+    const projectCards = document.querySelectorAll(".project-card");
 
-  projectCards.forEach((card, index) => {
-    const project = Object.values(projectData)[index];
-    const utils = within(card as HTMLElement);
+    projectCards.forEach((card, index) => {
+      const project = projectData[index];
+      const utils = within(card as HTMLElement);
 
-    // Title and description
-    expect(utils.getByText(project.projectTitle)).toBeInTheDocument();
-    expect(utils.getByText(project.projectDescription)).toBeInTheDocument();
+      expect(utils.getByText(project.projectTitle)).toBeInTheDocument();
+      expect(utils.getByText(project.projectDescription)).toBeInTheDocument();
 
-    // Tech stack
-    project.techStackIcons.forEach((tech) => {
-      expect(utils.getByAltText(tech.name)).toBeInTheDocument();
+      project.techStackIcons.forEach((tech) => {
+        expect(utils.getByAltText(tech.name)).toBeInTheDocument();
+      });
+
+      expect(utils.getByRole("link", { name: /github/i })).toHaveAttribute(
+        "href",
+        project.projectLinks.github
+      );
+      expect(utils.getByRole("link", { name: /live link/i })).toHaveAttribute(
+        "href",
+        project.projectLinks.live
+      );
+      expect(
+        utils.getByRole("link", {
+          name: `Read the ${project.projectTitle} case study`,
+        })
+      ).toHaveAttribute("href", `/projects/${project.slug}`);
     });
-
-    // --- Updated Links Logic ---
-    
-    const github = utils.getByRole("link", { name: /github/i });
-    
-    const live = utils.getByRole("link", { name: /live link/i });
-
-    expect(github).toHaveAttribute("href", project.projectLinks.github);
-    expect(live).toHaveAttribute("href", project.projectLinks.live);
   });
-});
 });
 
 vitest.mock("motion/react-client", () => ({

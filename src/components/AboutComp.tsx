@@ -90,11 +90,11 @@ const AboutComp = () => {
             {AboutData.availability}
           </div>
           <div className="about-location">
-            <MapPin size={14} strokeWidth={1.5} aria-hidden="true" />
+            <MapPin size={18} strokeWidth={1.5} aria-hidden="true" />
             {AboutData.location}
           </div>
           <div className="about-time">
-            <Clock3 size={14} strokeWidth={1.5} aria-hidden="true" />
+            <Clock3 size={18} strokeWidth={1.5} aria-hidden="true" />
             {localTime} IST
           </div>
         </MDiv>
@@ -121,12 +121,12 @@ const AboutComp = () => {
         >
           <span className="about-eyebrow">Currently</span>
           <div className="about-current">
-            <Sparkles size={16} strokeWidth={1.5} aria-hidden="true" />
+            <Sparkles size={19} strokeWidth={1.5} aria-hidden="true" />
             <p>{AboutData.currently}</p>
           </div>
           <Link className="about-card-link" to="/projects">
             See what I&apos;ve built
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </MDiv>
 
@@ -154,7 +154,7 @@ const AboutComp = () => {
         >
           <div className="about-card-head">
             <span className="about-eyebrow">Toolbox</span>
-            <Wrench size={15} strokeWidth={1.5} aria-hidden="true" />
+            <Wrench size={18} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div className="about-toolbox">
             {toolbox.map((skill) => (
@@ -182,13 +182,46 @@ const AboutComp = () => {
               <span className="about-eyebrow">{AboutData.subtitle}</span>
               <h2>Off the Clock</h2>
             </div>
-            <div className="about-hobby-tabs" role="tablist" aria-label="Hobbies">
+            <div
+              className="about-hobby-tabs"
+              role="tablist"
+              aria-label="Hobbies"
+              onKeyDown={(event) => {
+                if (
+                  event.key !== "ArrowLeft" &&
+                  event.key !== "ArrowRight" &&
+                  event.key !== "Home" &&
+                  event.key !== "End"
+                ) {
+                  return;
+                }
+
+                event.preventDefault();
+
+                const currentIndex = hobbyKeys.indexOf(activeHobby);
+                const nextIndex =
+                  event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? hobbyKeys.length - 1
+                      : (currentIndex +
+                          (event.key === "ArrowRight" ? 1 : -1) +
+                          hobbyKeys.length) %
+                        hobbyKeys.length;
+
+                const nextHobby = hobbyKeys[nextIndex];
+                setActiveHobby(nextHobby);
+                document.getElementById(`hobby-tab-${nextHobby}`)?.focus();
+              }}
+            >
               {hobbyKeys.map((key) => (
                 <button
                   key={key}
                   type="button"
+                  id={`hobby-tab-${key}`}
                   role="tab"
                   aria-selected={activeHobby === key}
+                  aria-controls={`hobby-panel-${key}`}
                   className={`about-hobby-tab ${
                     activeHobby === key ? "is-active" : ""
                   }`}
@@ -206,8 +239,9 @@ const AboutComp = () => {
 
           <div
             className="about-hobby-panel"
+            id={`hobby-panel-${activeHobby}`}
             role="tabpanel"
-            aria-label={activeCategory.title}
+            aria-labelledby={`hobby-tab-${activeHobby}`}
           >
             <ol>
               {activeCategory.items.map((item, index) => (
@@ -239,23 +273,23 @@ const AboutComp = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Linkedin size={16} strokeWidth={1.5} aria-hidden="true" />
+              <Linkedin size={19} strokeWidth={1.5} aria-hidden="true" />
               LinkedIn
-              <ArrowUpRight size={13} aria-hidden="true" />
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
               href="https://github.com/shaun-j-barreto"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github size={16} strokeWidth={1.5} aria-hidden="true" />
+              <Github size={19} strokeWidth={1.5} aria-hidden="true" />
               GitHub
-              <ArrowUpRight size={13} aria-hidden="true" />
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a href="/Shaun_J_Barreto_Resume.pdf" target="_blank" rel="noopener noreferrer">
-              <FileUser size={16} strokeWidth={1.5} aria-hidden="true" />
+              <FileUser size={19} strokeWidth={1.5} aria-hidden="true" />
               Résumé
-              <ArrowUpRight size={13} aria-hidden="true" />
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </MDiv>

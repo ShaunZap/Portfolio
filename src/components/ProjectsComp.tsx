@@ -34,13 +34,13 @@ const ImageCarousel = ({ images }: { images: string[] }) => {
     <div className="project-image">
       {images.length > 1 && (
         <button className="carousel-btn left" onClick={prevImage} aria-label="Previous image">
-          <ChevronLeft size={20} />
+          <ChevronLeft size={23} />
         </button>
       )}
       <img src={images[currentIndex]} alt="Project preview" />
       {images.length > 1 && (
         <button className="carousel-btn right" onClick={nextImage} aria-label="Next image">
-          <ChevronRight size={20} />
+          <ChevronRight size={23} />
         </button>
       )}
     </div>
@@ -94,12 +94,12 @@ const ProjectsComp = () => (
                 aria-label={`Read the ${project.projectTitle} case study`}
               >
                 <FileText
-                  size={22}
+                  size={24}
                   aria-hidden="true"
                   className="case-icon"
                 />
                 <span>Case study</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </MDiv>
             <MDiv whileHover={{ scale: 0.95 }} className="live">
@@ -109,7 +109,7 @@ const ProjectsComp = () => (
                 rel="noopener noreferrer"
               >
                 <LinkIcon
-                  size={30}
+                  size={34}
                   aria-label="live link"
                   className="live-icon"
                 />
@@ -122,7 +122,7 @@ const ProjectsComp = () => (
                 rel="noopener noreferrer"
               >
                 <Github
-                  size={30}
+                  size={34}
                   aria-label="github"
                   className="github-icon"
                 />

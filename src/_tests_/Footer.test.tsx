@@ -1,45 +1,115 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import Footer from "../components/Footer";
-import { BrowserRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 
-// Helper to wrap component with routing context
-const renderWithRouter = (ui: React.ReactElement) => {
-  return render(<BrowserRouter>{ui}</BrowserRouter>);
-};
+const renderWithRouter = (ui: React.ReactElement) =>
+  render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe("Footer component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
   });
 
-  it("renders all three icons", () => {
+  it("renders the dock navigation and action buttons", () => {
     renderWithRouter(<Footer />);
 
-    expect(screen.getByTestId("info-icon")).toBeInTheDocument();
-    expect(screen.getByTestId("home-icon")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Footer navigation" });
+    expect(nav).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: "Go to Home" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Go to Projects" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Go to About" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Go to Skills" })
+    ).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole("button", { name: "Open links and contact" })
+    ).toBeInTheDocument();
     expect(screen.getByTestId("resume-icon")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View résumé" })).toHaveAttribute(
+      "href",
+      "/Shaun_J_Barreto_Resume.pdf"
+    );
   });
 
-  it("opens modal on info icon click", () => {
+  it("opens the links sheet with contact and elsewhere links", () => {
     renderWithRouter(<Footer />);
-    const infoIcon = screen.getByTestId("info-icon");
 
-    fireEvent.click(infoIcon);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open links and contact" })
+    );
 
-    expect(screen.getByText("Links")).toBeInTheDocument();
-    expect(screen.getByText(/linkedin/i)).toBeInTheDocument();
-    expect(screen.getByText(/github/i)).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog", { name: "Links & contact" });
+    expect(dialog).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", {
+        name: /shaunjesusbarreto@gmail.com/i,
+      })
+    ).toHaveAttribute("href", "mailto:shaunjesusbarreto@gmail.com");
+    const utils = within(dialog);
+    expect(utils.getByText("GitHub")).toBeInTheDocument();
+    expect(utils.getByText("LinkedIn")).toBeInTheDocument();
+    expect(utils.getByText("Résumé")).toBeInTheDocument();
   });
 
-  it("closes modal when 'X' button is clicked", () => {
+  it("closes the links sheet with the close button and Escape", () => {
     renderWithRouter(<Footer />);
-    const infoIcon = screen.getByTestId("info-icon");
 
-    fireEvent.click(infoIcon);
-    expect(screen.getByText("Links")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open links and contact" })
+    );
+    expect(
+      screen.getByRole("dialog", { name: "Links & contact" })
+    ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("X"));
-    expect(screen.queryByText("Links")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close links" }));
+    expect(
+      screen.queryByRole("dialog", { name: "Links & contact" })
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open links and contact" })
+    );
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(
+      screen.queryByRole("dialog", { name: "Links & contact" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("copies the contact email to the clipboard", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    renderWithRouter(<Footer />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open links and contact" })
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Copy email address" }));
+
+    await waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith("shaunjesusbarreto@gmail.com")
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Email copied to clipboard."
+    );
   });
 });

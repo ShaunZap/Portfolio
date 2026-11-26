@@ -23,10 +23,44 @@ export type SkillsData = {
   otherToolsData: Skill[];
 };
 
+export type CaseStudyPhase = {
+  title: string;
+  detail: string;
+};
+
+export type CaseStudyDecision = {
+  decision: string;
+  choice: string;
+  tradeoff: string;
+};
+
+export type CaseStudyChallenge = {
+  challenge: string;
+  fix: string;
+};
+
+export type ArchitectureGroup = {
+  label: string;
+  items: string[];
+};
+
+export type CaseStudyMetric = {
+  value: string;
+  label: string;
+};
+
 export type CaseStudy = {
   summary: string;
+  context: string;
   problem: string;
-  approach: string[];
+  constraints: string[];
+  approach: CaseStudyPhase[];
+  decisions: CaseStudyDecision[];
+  architecture: ArchitectureGroup[];
+  challenges: CaseStudyChallenge[];
+  results: string[];
+  metrics: CaseStudyMetric[];
+  improvements: string[];
   highlights: string[];
   learned: string;
 };
@@ -72,6 +106,7 @@ export type AboutDatas = {
 
 export type EducationEntry = {
   degree: string;
+  level: string;
   institution: string;
   duration: string;
   gpa: string;
@@ -85,18 +120,11 @@ export type CertificationEntry = {
   tags: string[];
 };
 
-export type InstitutionEntry = {
-  institutionName: string;
-  institutionIcon: string;
-  email: string;
-  address: string;
-  websiteLink: string;
-};
+
 
 export type EducationData = {
   timelineData: EducationEntry[];
   certificationData: CertificationEntry[];
-  institutionData: InstitutionEntry[];
 };
 
 export type ExperienceData = {
@@ -105,5 +133,9 @@ export type ExperienceData = {
   jobTitle: string;
   jobDescription: string;
   jobLocation: string;
+  jobType: string;
+  current: boolean;
+  owned: string[];
+  shipped: string[];
   techStack: string[];
 };

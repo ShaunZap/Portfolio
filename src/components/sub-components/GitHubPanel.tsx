@@ -94,7 +94,7 @@ const GitHubPanel = () => {
     <section className="github-panel" data-testid="github-panel" aria-label="GitHub activity">
       <header className="github-titlebar">
         <div className="github-title">
-          <Github size={16} strokeWidth={1.5} aria-hidden="true" />
+          <Github size={19} strokeWidth={1.5} aria-hidden="true" />
           <span>~/github</span>
           <span className="github-live-dot" aria-hidden="true" />
         </div>
@@ -105,7 +105,7 @@ const GitHubPanel = () => {
           rel="noopener noreferrer"
         >
           View profile
-          <ArrowUpRight size={14} aria-hidden="true" />
+          <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </header>
 
@@ -156,7 +156,7 @@ const GitHubPanel = () => {
                   <span className="github-repo-name">{repo.name}</span>
                   <ArrowUpRight
                     className="github-repo-arrow"
-                    size={14}
+                    size={18}
                     aria-hidden="true"
                   />
                 </span>
@@ -166,7 +166,7 @@ const GitHubPanel = () => {
                     <span className="github-language-dot" aria-hidden="true" />
                     {repo.language}
                   </span>
-                  <span>{timeAgo(repo.pushedAt)}</span>
+                  {repo.pushedAt && <span>{timeAgo(repo.pushedAt)}</span>}
                   {repo.homepage && <span className="github-repo-live">live</span>}
                 </span>
               </a>
@@ -175,7 +175,7 @@ const GitHubPanel = () => {
         </div>
 
         <p className="github-private-note">
-          <LockKeyhole size={12} aria-hidden="true" />
+          <LockKeyhole size={16} aria-hidden="true" />
           Most of my day-to-day work lives in private and client repos. This is
           the public side.
         </p>
@@ -188,7 +188,7 @@ const GitHubPanel = () => {
             rel="noopener noreferrer"
           >
             View all repositories
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <span className="github-synced">
             synced <time dateTime={snapshot.updatedAt}>{timeAgo(snapshot.updatedAt)}</time>

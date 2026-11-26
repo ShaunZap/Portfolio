@@ -98,7 +98,7 @@ const SkillCard = ({ skill }: { skill: Skill }) => (
       rel="noopener noreferrer"
     >
       Docs
-      <ArrowUpRight size={13} aria-hidden="true" />
+      <ArrowUpRight size={17} aria-hidden="true" />
     </a>
   </MDiv>
 );
@@ -115,7 +115,7 @@ const CategoryHeader = ({
 
   return (
     <div className="skill-category-head" id={`skills-${category}-title`}>
-      <Icon className="skill-category-icon" size={34} strokeWidth={1} aria-hidden="true" />
+      <Icon className="skill-category-icon" size={38} strokeWidth={1} aria-hidden="true" />
       <h2>{meta.label}</h2>
       <span>{count}</span>
     </div>
@@ -129,8 +129,10 @@ const SkillsComp = () => {
   const [query, setQuery] = useState("");
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  const visibleCategories =
-    activeCategory === "all" ? skillCategoryKeys : [activeCategory];
+  const visibleCategories = useMemo(
+    () => (activeCategory === "all" ? skillCategoryKeys : [activeCategory]),
+    [activeCategory]
+  );
 
   const filteredByCategory = useMemo(
     () =>
@@ -197,26 +199,6 @@ const SkillsComp = () => {
         onSelectSkill={selectSkill}
       />
 
-      <div className="skill-category-strip" aria-label="Skill categories">
-        <button
-          type="button"
-          className={activeCategory === "all" ? "is-active" : ""}
-          onClick={() => selectCategory("all")}
-        >
-          All skills
-        </button>
-        {skillCategoryKeys.map((key) => (
-          <button
-            key={key}
-            type="button"
-            className={activeCategory === key ? "is-active" : ""}
-            onClick={() => selectCategory(key)}
-          >
-            {skillCategoryMeta[key].shortLabel}
-          </button>
-        ))}
-      </div>
-
       <div className="skill-controls">
         <div
           className="skill-filter-group"
@@ -245,7 +227,7 @@ const SkillsComp = () => {
         </div>
 
         <label className="skill-search">
-          <Search size={15} strokeWidth={1.5} aria-hidden="true" />
+          <Search size={18} strokeWidth={1.5} aria-hidden="true" />
           <input
             type="search"
             value={query}
@@ -259,7 +241,7 @@ const SkillsComp = () => {
               aria-label="Clear search"
               onClick={() => setQuery("")}
             >
-              <X size={14} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
           )}
         </label>
@@ -310,7 +292,7 @@ const SkillsComp = () => {
       {activeCategory === "all" && !query && (
         <section className="skill-exploring" aria-labelledby="skill-exploring-title">
           <div className="skill-exploring-head">
-            <Sparkles size={18} strokeWidth={1.5} aria-hidden="true" />
+            <Sparkles size={21} strokeWidth={1.5} aria-hidden="true" />
             <div>
               <h2 id="skill-exploring-title">Currently exploring</h2>
               <p>
@@ -329,7 +311,7 @@ const SkillsComp = () => {
               >
                 <img src={skill.icon} alt="" aria-hidden="true" />
                 {skill.title}
-                <ArrowUpRight size={12} aria-hidden="true" />
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             ))}
           </div>

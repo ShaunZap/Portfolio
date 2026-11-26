@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--color-brand-1200);
   flex-shrink: 0;
 }
@@ -56,7 +56,7 @@
   gap: 4px;
   color: var(--color-brand-700);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: var(--letter-spacing-xsmall);
   transition: color 0.2s ease;
 }
@@ -72,10 +72,10 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
-  padding: 10px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .github-content::-webkit-scrollbar {
@@ -90,7 +90,7 @@
 
 .github-stat {
   border: 1px solid var(--color-brand-1200);
-  padding: 8px 7px;
+  padding: 10px 9px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -98,7 +98,7 @@
 
 .github-stat strong {
   color: var(--color-brand-500);
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: clamp(26px, 3vw, 38px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: var(--letter-spacing-xsmall);
@@ -106,7 +106,7 @@
 
 .github-stat span {
   color: var(--color-brand-700);
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: var(--letter-spacing-xsmall);
   margin-top: 3px;
   white-space: nowrap;
@@ -116,7 +116,7 @@
 
 .github-stat em {
   color: var(--color-brand-1000);
-  font-size: 10px;
+  font-size: 13px;
   font-style: normal;
   letter-spacing: var(--letter-spacing-uxsmall);
   margin-top: 2px;
@@ -140,7 +140,7 @@
 
 .github-kicker {
   color: var(--color-brand-700);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: var(--letter-spacing-small);
   text-transform: uppercase;
@@ -149,14 +149,14 @@
 
 .github-total {
   color: var(--color-brand-900);
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: var(--letter-spacing-uxsmall);
   margin: 3px 0 0;
 }
 
 .github-total strong {
   color: var(--color-brand-500);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
 }
 
@@ -172,9 +172,9 @@
   color: var(--color-brand-900);
   cursor: pointer;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: var(--letter-spacing-xsmall);
-  padding: 3px 6px;
+  padding: 4px 8px;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -202,15 +202,15 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-top: 15px;
+  padding-top: 18px;
   flex-shrink: 0;
 }
 
 .github-weekdays span {
-  height: 10px;
-  line-height: 10px;
+  height: 13px;
+  line-height: 13px;
   color: var(--color-brand-1000);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: var(--letter-spacing-uxsmall);
 }
 
@@ -227,10 +227,10 @@
 
 .github-months {
   display: grid;
-  min-height: 13px;
+  min-height: 16px;
   color: var(--color-brand-1000);
-  font-size: 9px;
-  line-height: 10px;
+  font-size: 12px;
+  line-height: 13px;
 }
 
 .github-months span {
@@ -290,7 +290,7 @@
 
 .github-empty {
   color: var(--color-brand-1000);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.4;
   margin: 4px 0;
 }
@@ -301,7 +301,7 @@
   gap: 3px;
   margin-top: 7px;
   color: var(--color-brand-1000);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: var(--letter-spacing-uxsmall);
 }
 
@@ -318,7 +318,7 @@
   background-color: var(--color-brand-500) !important;
   border: 1px solid var(--color-brand-1200);
   color: var(--color-brand-1400) !important;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: var(--letter-spacing-uxsmall);
   padding: 4px 7px !important;
@@ -340,7 +340,7 @@
 
 .github-repo-count {
   color: var(--color-brand-1000);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: var(--letter-spacing-uxsmall);
 }
 
@@ -355,7 +355,7 @@
   flex-direction: column;
   gap: 3px;
   border: 1px solid var(--color-brand-1200);
-  padding: 7px;
+  padding: 9px;
   text-decoration: none;
   transition:
     background-color 0.2s ease,
@@ -377,7 +377,7 @@
 
 .github-repo-name {
   color: var(--color-brand-500);
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: var(--letter-spacing-xsmall);
   line-height: 1.1;
 }
@@ -397,7 +397,7 @@
 
 .github-repo-desc {
   color: var(--color-brand-900);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.35;
   letter-spacing: var(--letter-spacing-uxsmall);
 }
@@ -408,7 +408,7 @@
   align-items: center;
   gap: 9px;
   color: var(--color-brand-1000);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: var(--letter-spacing-uxsmall);
 }
 
@@ -436,7 +436,7 @@
   align-items: flex-start;
   gap: 5px;
   color: var(--color-brand-1000);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
   letter-spacing: var(--letter-spacing-uxsmall);
   margin: 0;
@@ -458,12 +458,12 @@
 }
 
 .github-view-all {
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .github-synced {
   color: var(--color-brand-1000);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: var(--letter-spacing-uxsmall);
   text-align: right;
 }
@@ -483,7 +483,7 @@
   }
 
   .github-profile-link {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .github-stats {
@@ -495,11 +495,11 @@
   }
 
   .github-stat strong {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .github-stat span {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .github-stat em {
@@ -512,15 +512,15 @@
   }
 
   .github-kicker {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .github-total {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .github-total strong {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .github-weekdays {
@@ -532,11 +532,11 @@
   }
 
   .github-repo-name {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .github-repo-desc {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .github-repos-head .github-repo-count,

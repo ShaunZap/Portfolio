@@ -16,8 +16,14 @@ vitest.mock("../components/ExperienceComp", () => ({
 vitest.mock("../components/ProjectsComp", () => ({
   default: () => <div>Projects Page</div>,
 }));
+vitest.mock("../components/ProjectDetailComp", () => ({
+  default: () => <div>Project Detail Page</div>,
+}));
 vitest.mock("../components/SkillsComp", () => ({
   default: () => <div>Skills Page</div>,
+}));
+vitest.mock("../components/NotFoundComp", () => ({
+  default: () => <div>Not Found Page</div>,
 }));
 vitest.mock("../components/MainContentBody", () => ({
   default: () => <div>Main Content Page</div>,
@@ -53,7 +59,15 @@ describe("App Routes", () => {
     testRoute("/projects", "Projects Page");
   });
 
+  it("renders a project case study on '/projects/:slug'", () => {
+    testRoute("/projects/blueprint", "Project Detail Page");
+  });
+
   it("renders skills page on '/skills'", () => {
     testRoute("/skills", "Skills Page");
+  });
+
+  it("renders the not-found page for unknown routes", () => {
+    testRoute("/does-not-exist", "Not Found Page");
   });
 });

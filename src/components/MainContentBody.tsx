@@ -1,7 +1,7 @@
 import Sections from "./Sections";
-import NowSection from "./sub-components/NowSection";
+import MusicPlayer from "./sub-components/MusicPlayer";
 import GitHubPanel from "./sub-components/GitHubPanel";
-import FlappyBird from "./sub-components/FlappyBird";
+import ChopperGame from "./sub-components/ChopperGame";
 import "../styles/MainContentStyle.css";
 
 function MainContentBody() {
@@ -11,13 +11,13 @@ function MainContentBody() {
         <GitHubPanel />
       </div>
       <div className="game-component">
-        <FlappyBird />
+        <ChopperGame />
       </div>
       <div className="sections-component">
         <Sections />
       </div>
-      <div className="now-section-component">
-        <NowSection />
+      <div className="music-component">
+        <MusicPlayer />
       </div>
     </div>
   );

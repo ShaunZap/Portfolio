@@ -1,54 +1,105 @@
-# React + TypeScript + Vite
+# Shaun J Barreto — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An app-like developer portfolio built around a terminal-inspired shell: a fixed
+header and dock, a folder-style home dashboard, route-level page transitions, and
+a persistent monochrome visual system with one phosphor accent.
 
-Currently, two official plugins are available:
+Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 + TypeScript
+- Vite
+- React Router
+- Motion
+- Vitest + Testing Library
+- Lucide icons
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## What's inside
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- **Home** — a 30×15 dashboard with five launcher cards, a canvas Chopper
+  mini-game, live GitHub activity, and a compact music player. Audio is local,
+  never autoplays, keeps its own volume and mute controls, and keeps playing
+  across routes. A header control takes over on every page except Home.
+- **Chopper** — an endless side-scroller with progressive waves, drifting
+  pylons, data cores, shields, combo multipliers, near-miss bonuses, pause,
+  optional synthesized sound, and a persisted best score. Controls: Space, ↑,
+  or tap to climb; P pauses; M toggles game sound.
+- **GitHub activity** — a static snapshot of public contributions and curated
+  repositories. No token is exposed in the client and there is no runtime API
+  call.
+- **About** — a bento "Profile OS" layout with availability, local time, focus
+  areas, a toolbox, and compact hobby picks.
+- **Projects** — project cards linking to full case studies at
+  `/projects/:slug`.
+- **Skills** — an interactive constellation plus evidence-first cards. Statuses
+  are `core`, `comfortable`, or `exploring`; there are deliberately no
+  percentages.
+- **Command palette** — press `⌘K` / `Ctrl+K` or use the header search button
+  to jump between pages, projects, and actions.
+- **Theme** — dark/light mode with system-preference fallback, persisted in
+  `localStorage`.
+- **Interface sound** — a soft Web Audio tick on buttons and links, with a
+  global mute in the header that persists across visits.
+- **Case studies** — metrics, constraints, phased approach, decision
+  trade-offs, architecture, challenges, results, and reflection for every
+  project.
+- **SEO** — per-route titles, descriptions, canonical URLs, Open Graph/Twitter
+  metadata, `Person` JSON-LD, `robots.txt`, and `sitemap.xml`.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+npm run dev          # start the Vite dev server
+npm run build        # type-check and build for production
+npm run preview      # preview the production build
+npm test             # run the Vitest suite
+npm run lint         # run ESLint
+npm run sync:github  # refresh the static GitHub snapshot
 ```
+
+## GitHub snapshot
+
+The homepage reads `src/Data/github.json`. It is refreshed by
+`scripts/sync-github.mjs`, which pulls the public profile, repositories, and
+contribution calendars from the GitHub REST API and a public contribution
+calendar API.
+
+The workflow in `.github/workflows/sync-github.yml` runs daily and commits the
+updated snapshot. To refresh it locally:
+
+```bash
+npm run sync:github
+```
+
+Set `GITHUB_TOKEN` in the environment to raise the REST API rate limit. The
+token is only used by the sync script, never by the browser bundle.
+
+## Project structure
+
+```text
+scripts/                  GitHub snapshot sync
+src/components/           Pages and shared UI
+src/components/sub-components/
+                          GitHub panel, heatmap, constellation, palette, game
+src/Data/                 Content, icons, GitHub snapshot and config
+src/styles/               Page and component styles
+src/types/                Shared TypeScript types
+public/                   Favicon, OG image, resume, robots and sitemap
+```
+
+## Notes
+
+- `src/Data/githubFallback.ts` keeps the GitHub panel renderable if the snapshot
+  is missing or invalid.
+- The case-study route, command palette, and route metadata are all added
+  through `src/Routes.tsx` and `src/Layout.tsx`.
+- Reduced-motion preferences are respected by the page transitions and global
+  animation rules.

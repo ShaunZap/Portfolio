@@ -1,0 +1,80 @@
+@import "../GlobalStyles.css";
+
+.not-found {
+  width: 98%;
+  min-height: 60vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-brand-700);
+}
+
+.not-found-eyebrow {
+  color: var(--color-accent);
+  font-size: 15px;
+  letter-spacing: var(--letter-spacing-medium);
+}
+
+.not-found h1 {
+  color: var(--color-brand-500);
+  font-size: clamp(46px, 8vw, 100px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-xsmall);
+  margin: 0;
+}
+
+.not-found p {
+  color: var(--color-brand-900);
+  font-size: var(--font-size-xsmall);
+  line-height: 1.5;
+  letter-spacing: var(--letter-spacing-xsmall);
+  max-width: 52ch;
+  margin: 0 0 12px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.not-found-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-brand-1200);
+  color: var(--color-brand-700);
+  font-size: 16px;
+  letter-spacing: var(--letter-spacing-xsmall);
+  padding: 8px 11px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.not-found-actions a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.not-found-actions a.is-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-brand-1400);
+}
+
+.not-found-actions a.is-primary:hover {
+  background-color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-brand-500);
+}
+
+@media screen and (max-width: 600px) {
+  .not-found p {
+    font-size: 17px;
+  }
+}

@@ -1,30 +1,38 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import AboutComp from "../components/AboutComp";
 import { AboutData } from "../Data/Data";
 import { describe, it, expect } from "vitest";
 
+const renderAbout = () =>
+  render(
+    <MemoryRouter>
+      <AboutComp />
+    </MemoryRouter>
+  );
+
 describe("AboutComp", () => {
   it('renders the ReusableTitle with text "About"', () => {
-    render(<AboutComp />);
+    renderAbout();
     expect(screen.getByTestId("reusable-title")).toHaveTextContent("About");
   });
 
   it("renders the profile image", () => {
-    render(<AboutComp />);
+    renderAbout();
     const image = screen.getByAltText("shaun-image");
     expect(image).toBeInTheDocument();
     expect(image).toHaveAttribute("src", AboutData.profilePic);
   });
 
   it("renders the main description", () => {
-    render(<AboutComp />);
+    renderAbout();
     expect(screen.getByTestId("about-desc")).toHaveTextContent(
       AboutData.description.split("\n\n")[0]
     );
   });
 
   it("renders the hobbies subtitle and description", () => {
-    render(<AboutComp />);
+    renderAbout();
     expect(screen.getByText(/Side Quests/i)).toBeInTheDocument();
     expect(screen.getByTestId("hobbie-desc")).toHaveTextContent(
       AboutData.description2
@@ -32,7 +40,7 @@ describe("AboutComp", () => {
   });
 
   it("renders every hobby category and its five picks", () => {
-    render(<AboutComp />);
+    renderAbout();
 
     Object.values(AboutData.hobbies).forEach((category) => {
       fireEvent.click(screen.getByRole("tab", { name: category.title }));
@@ -47,8 +55,22 @@ describe("AboutComp", () => {
     });
   });
 
+  it("moves between hobby tabs with the arrow keys", () => {
+    renderAbout();
+
+    const [first, second] = Object.values(AboutData.hobbies);
+    const firstTab = screen.getByRole("tab", { name: first.title });
+    const secondTab = screen.getByRole("tab", { name: second.title });
+
+    firstTab.focus();
+    fireEvent.keyDown(firstTab, { key: "ArrowRight" });
+
+    expect(secondTab).toHaveAttribute("aria-selected", "true");
+    expect(secondTab).toHaveFocus();
+  });
+
   it("shows the availability, location, and currently building card", () => {
-    render(<AboutComp />);
+    renderAbout();
     expect(screen.getByText(AboutData.availability)).toBeInTheDocument();
     expect(screen.getByText(AboutData.location)).toBeInTheDocument();
     expect(screen.getByText(AboutData.currently)).toBeInTheDocument();

@@ -4,109 +4,81 @@ import EducationComp from "../components/EducationComp";
 import { educationData } from "../Data/Data";
 
 describe("EducationComp", () => {
-  //Reusable title
   it('renders the ReusableTitle with text "Education"', () => {
     render(<EducationComp />);
     expect(screen.getByTestId("reusable-title")).toHaveTextContent("Education");
   });
 
-  //Main Title
-  it("renders all MainTitles with correct headings", () => {
+  it("renders the academic summary and stats", () => {
     render(<EducationComp />);
+
     expect(
-      screen.getByRole("heading", { name: "Lessons, Deadlines & Drama" })
+      screen.getByRole("heading", { name: "Four programmes, one direction." })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Click & Learn Stuff" })
+      screen.getByRole("heading", { name: "Academic ledger" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "The Halls of Homework" })
+      screen.getByRole("heading", { name: "Credentials & coursework" })
+    ).toBeInTheDocument();
+
+    const stats = screen.getByText("Programmes").closest("dl");
+    expect(stats).not.toBeNull();
+
+    const utils = within(stats as HTMLElement);
+    expect(
+      utils.getByText(String(educationData.timelineData.length))
+    ).toBeInTheDocument();
+    expect(
+      utils.getByText(String(educationData.certificationData.length))
     ).toBeInTheDocument();
   });
 
-  //Timeline section
-  it("renders all timeline entries with degree, institution, duration, and GPA", () => {
-  render(<EducationComp />);
-
-  Object.values(educationData.timelineData).forEach((edu) => {
-    const degreeEl = screen.getByText(edu.degree);
-    const cardContainer = degreeEl.closest('.timeline-card-grid'); 
-
-    expect(degreeEl).toBeInTheDocument();
-
-    const institutionId = `${edu.degree}-${edu.institution}`;
-    const institutionEl = screen.getByTestId(institutionId);
-    expect(institutionEl).toBeInTheDocument();
-
-    const { getByText } = within(cardContainer as HTMLElement);
-
-    expect(getByText(edu.duration)).toBeInTheDocument();
-    expect(getByText(`CGPA: ${edu.gpa}`)).toBeInTheDocument();
-
-    edu.highlights.forEach((highlight) => {
-      expect(getByText((content) => content.includes(highlight.trim()))).toBeInTheDocument();
-    });
-  });
-});
-
-  //Certification Section
-  it("renders all certifications with title, author, description, and tags", () => {
+  it("renders every programme with institution, duration, GPA, and highlights", () => {
     render(<EducationComp />);
-    Object.values(educationData.certificationData).forEach((cert, key) => {
-      expect(screen.getByText(cert.courseName)).toBeInTheDocument();
-      const authorID = `${key}-${cert.authorName}`;
-      const authorEl = screen.getByTestId(authorID);
-      expect(authorEl).toBeInTheDocument();
-      expect(authorEl).toHaveTextContent(cert.authorName);
-      expect(screen.getByText(cert.description)).toBeInTheDocument();
-      cert.tags.forEach((tag, index) => {
-        const testId = `${index}-${tag}-${cert.courseName}`;
-        const el = screen.getByTestId(testId);
-        expect(el).toBeInTheDocument();
-        expect(el).toHaveTextContent(tag);
+
+    educationData.timelineData.forEach((edu) => {
+      const degree = screen.getByRole("heading", { name: edu.degree });
+      const card = degree.closest(".edu-card");
+      expect(card).not.toBeNull();
+
+      const utils = within(card as HTMLElement);
+
+      expect(
+        utils.getByTestId(`${edu.degree}-${edu.institution}`)
+      ).toHaveTextContent(edu.institution);
+      expect(utils.getByText(edu.duration)).toBeInTheDocument();
+      expect(utils.getByText(`CGPA ${edu.gpa}`)).toBeInTheDocument();
+      expect(utils.getByText(edu.level)).toBeInTheDocument();
+
+      edu.highlights.forEach((highlight) => {
+        expect(utils.getByText(highlight)).toBeInTheDocument();
       });
     });
   });
 
-  //Institution
-  it("renders all institutions with title, email, address, link", () => {
+  it("renders every credential as a compact chip with author and tags", () => {
     render(<EducationComp />);
-    Object.values(educationData.institutionData).forEach((institution, key) => {
-      expect(
-        screen.getByTestId(institution.institutionName)
-      ).toBeInTheDocument();
-      expect(screen.getByText(institution.email)).toBeInTheDocument();
 
-      const addressID = `${key}-${institution.address}`;
-      const addressEl = screen.getByTestId(addressID);
-      expect(addressEl).toBeInTheDocument();
-      expect(addressEl).toHaveTextContent(institution.address);
+    educationData.certificationData.forEach((cert, certIndex) => {
+      expect(screen.getByText(cert.courseName)).toBeInTheDocument();
+
+      const author = screen.getByTestId(`${certIndex}-${cert.authorName}`);
+      expect(author).toHaveTextContent(cert.authorName);
+
+      cert.tags.forEach((tag, tagIndex) => {
+        expect(
+          screen.getByTestId(`${tagIndex}-${tag}-${cert.courseName}`)
+        ).toHaveTextContent(tag);
+      });
     });
   });
 
-  it("renders icons for institution", () => {
+  it("does not render the removed institution directory", () => {
     render(<EducationComp />);
 
-    educationData.institutionData.forEach((inst) => {
-      const icon = screen.getByTestId(inst.institutionName);
-      expect(icon).toBeInTheDocument();
-      expect(icon).toHaveAttribute("src", expect.stringContaining(".svg"));
-      expect(icon).toHaveAttribute("alt", inst.institutionName);
-    });
-  });
-
-  it("renders website link for institution", () => {
-    render(<EducationComp />);
-
-    const institutionCards = screen.getAllByTestId("institution-card");
-
-    institutionCards.forEach((card, index) => {
-      const institution = educationData.institutionData[index];
-      const utils = within(card);
-      const link = utils.getByRole("link", { name: /visit website/i });
-      expect(link).toBeInTheDocument();
-      expect(link).toHaveAttribute("href", institution.websiteLink);
-    });
+    expect(screen.queryByTestId("institution-card")).not.toBeInTheDocument();
+    expect(screen.queryByText(/visit website/i)).not.toBeInTheDocument();
   });
 });
 
