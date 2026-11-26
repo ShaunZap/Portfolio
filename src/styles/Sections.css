@@ -84,7 +84,7 @@
 
 .section-card:hover .section-index,
 .section-card:focus-visible .section-index {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .section-arrow {
@@ -116,6 +116,22 @@
   border-color: var(--color-accent-muted);
   background-color: var(--color-brand-1300);
   color: var(--color-accent);
+}
+
+[data-theme="light"] .section-card {
+  --matrix-boost: 1.55;
+}
+
+[data-theme="light"] .section-card:hover,
+[data-theme="light"] .section-card:focus-visible {
+  background-color: var(--color-brand-1400);
+}
+
+[data-theme="light"] .section-card:hover .section-icon-well,
+[data-theme="light"] .section-card:focus-visible .section-icon-well {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .section-icon {
@@ -182,40 +198,40 @@
 @keyframes section-icon-float {
   0%,
   100% {
-    transform: translateY(1px);
+    transform: translateY(2px);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
   }
 }
 
 @keyframes section-icon-slide {
   0%,
   100% {
-    transform: translateX(-2px);
+    transform: translateX(-3px);
   }
   50% {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
 @keyframes section-icon-bob {
   0%,
   100% {
-    transform: translateY(-1px) rotate(-3deg);
+    transform: translateY(-2px) rotate(-4deg);
   }
   50% {
-    transform: translateY(2px) rotate(3deg);
+    transform: translateY(3px) rotate(4deg);
   }
 }
 
 @keyframes section-icon-tilt {
   0%,
   100% {
-    transform: rotate(-8deg);
+    transform: rotate(-12deg);
   }
   50% {
-    transform: rotate(8deg);
+    transform: rotate(12deg);
   }
 }
 

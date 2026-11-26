@@ -186,6 +186,7 @@ export const readChopperPalette = (): ChopperPalette => {
       text: "#c8c8c8",
       bright: "#e0e0e0",
       accent: "#b7f36b",
+      accentText: "#b7f36b",
       accentMuted: "rgba(183, 243, 107, 0.16)",
     };
   }
@@ -204,6 +205,7 @@ export const readChopperPalette = (): ChopperPalette => {
     text: value("--color-brand-700", "#c8c8c8"),
     bright: value("--color-brand-500", "#e0e0e0"),
     accent: value("--color-accent", "#b7f36b"),
+    accentText: value("--color-accent-text", "#b7f36b"),
     accentMuted: value("--color-accent-muted", "rgba(183, 243, 107, 0.16)"),
   };
 };
@@ -560,14 +562,14 @@ const drawHud = (
   ctx.fillText(`WAVE ${String(state.wave).padStart(2, "0")}`, 12, 12);
 
   if (state.multiplier > 1) {
-    ctx.fillStyle = palette.accent;
+    ctx.fillStyle = palette.accentText;
     ctx.fillText(`COMBO x${state.multiplier}`, 12, 28);
   }
 
   const shieldText = "●".repeat(state.shield) + "○".repeat(
     Math.max(0, state.config.maxShields - state.shield)
   );
-  ctx.fillStyle = state.shield > 0 ? palette.accent : palette.dim;
+  ctx.fillStyle = state.shield > 0 ? palette.accentText : palette.dim;
   ctx.textAlign = "right";
   ctx.fillText(`SHIELD ${shieldText}`, width - 12, 12);
 
@@ -588,7 +590,7 @@ const drawHud = (
       "600 14px 'Alumni Sans SC', 'Segoe UI', system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = palette.accent;
+    ctx.fillStyle = palette.accentText;
     ctx.fillText(effects.toast.text, width / 2, state.height - 38);
 
     const textWidth = ctx.measureText(effects.toast.text).width;

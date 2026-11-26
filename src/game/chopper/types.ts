@@ -144,6 +144,7 @@ export type ChopperPalette = {
   text: string;
   bright: string;
   accent: string;
+  accentText: string;
   accentMuted: string;
 };
 

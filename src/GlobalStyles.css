@@ -12,8 +12,11 @@
 
   /* One restrained accent, used only for live data and active states. */
   --color-accent: #b7f36b;
+  --color-accent-text: #b7f36b;
   --color-accent-strong: #5f8f1f;
   --color-accent-muted: rgba(183, 243, 107, 0.16);
+  --color-on-accent: #0b0b11;
+  --matrix-boost: 1;
 
   --font-size-large: 84px;
   --font-size-medium: 40px;
@@ -29,19 +32,33 @@
 
 [data-theme="light"] {
   --color-brand-1400: #f7f6f2;
-  --color-brand-1300: #efeee9;
-  --color-brand-1250: #e5e3db;
-  --color-brand-1200: #928c78;
-  --color-brand-1100: #a8a6a0;
-  --color-brand-1000: #8c8a84;
-  --color-brand-900: #6e6c67;
-  --color-brand-800: #52504c;
-  --color-brand-700: #3a3935;
-  --color-brand-500: #1e1e1c;
+  --color-brand-1300: #efede5;
+  --color-brand-1250: #e2ded4;
+  --color-brand-1200: #8a8272;
+  --color-brand-1100: #79766e;
+  --color-brand-1000: #686660;
+  --color-brand-900: #57554f;
+  --color-brand-800: #45433e;
+  --color-brand-700: #302f2b;
+  --color-brand-500: #171715;
 
-  --color-accent: #5f8f1f;
-  --color-accent-strong: #3f640f;
-  --color-accent-muted: rgba(95, 143, 31, 0.14);
+  --color-accent: #e8590c;
+  --color-accent-text: #9a3412;
+  --color-accent-strong: #f0641a;
+  --color-accent-muted: rgba(232, 89, 12, 0.12);
+  --color-on-accent: #1e1e1c;
+}
+
+/* Light-mode accent fills read better with a slightly stronger stroke. */
+[data-theme="light"] .project-action.is-primary,
+[data-theme="light"] .project-detail-action.is-primary,
+[data-theme="light"] .not-found-actions a.is-primary,
+[data-theme="light"] .chopper-primary,
+[data-theme="light"] .about-hobby-tab.is-active,
+[data-theme="light"] .github-year-btn.is-active,
+[data-theme="light"] .skill-filter-group button.is-active,
+[data-theme="light"] .skill-node-category.is-active {
+  font-weight: 500;
 }
 
 :focus-visible {
@@ -51,7 +68,7 @@
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .sr-only {

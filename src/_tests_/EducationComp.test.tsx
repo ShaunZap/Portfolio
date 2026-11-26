@@ -62,6 +62,7 @@ describe("EducationComp", () => {
 
     educationData.certificationData.forEach((cert, certIndex) => {
       expect(screen.getByText(cert.courseName)).toBeInTheDocument();
+      expect(screen.getByText(cert.description)).toBeInTheDocument();
 
       const author = screen.getByTestId(`${certIndex}-${cert.authorName}`);
       expect(author).toHaveTextContent(cert.authorName);

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vitest } from "vitest";
 import ProjectsComp from "../components/ProjectsComp";
@@ -20,7 +20,7 @@ describe("ProjectsComp", () => {
   it("renders all projects with title, description, stack, and links", () => {
     renderProjects();
 
-    const projectCards = document.querySelectorAll(".project-card");
+    const projectCards = document.querySelectorAll(".project-entry");
 
     projectCards.forEach((card, index) => {
       const project = projectData[index];
@@ -32,6 +32,14 @@ describe("ProjectsComp", () => {
       project.techStackIcons.forEach((tech) => {
         expect(utils.getByAltText(tech.name)).toBeInTheDocument();
       });
+
+      project.caseStudy.metrics.forEach((metric) => {
+        expect(utils.getByText(metric.value)).toBeInTheDocument();
+        expect(utils.getByText(metric.label)).toBeInTheDocument();
+      });
+
+      expect(utils.getByText(project.role)).toBeInTheDocument();
+      expect(utils.getByText(project.timeline)).toBeInTheDocument();
 
       expect(utils.getByRole("link", { name: /github/i })).toHaveAttribute(
         "href",
@@ -47,6 +55,24 @@ describe("ProjectsComp", () => {
         })
       ).toHaveAttribute("href", `/projects/${project.slug}`);
     });
+  });
+
+  it("advances the preview carousel", () => {
+    renderProjects();
+
+    const firstCard = document.querySelectorAll(".project-entry")[0] as HTMLElement;
+    const project = projectData[0];
+    const utils = within(firstCard);
+
+    expect(
+      utils.getByAltText(`${project.projectTitle} interface preview 1`)
+    ).toBeInTheDocument();
+
+    fireEvent.click(utils.getByRole("button", { name: "Next image" }));
+
+    expect(
+      utils.getByAltText(`${project.projectTitle} interface preview 2`)
+    ).toBeInTheDocument();
   });
 });
 

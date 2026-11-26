@@ -20,7 +20,7 @@
 }
 
 .project-back-link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-color: var(--color-accent);
 }
 
@@ -96,7 +96,7 @@
 }
 
 .project-detail-meta dd.is-active {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .project-detail-actions {
@@ -122,19 +122,19 @@
 
 .project-detail-action:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .project-detail-action.is-primary {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .project-detail-action.is-primary:hover {
   background-color: var(--color-accent-strong);
   border-color: var(--color-accent-strong);
-  color: var(--color-brand-500);
+  color: var(--color-on-accent);
 }
 
 .project-detail-cover {
@@ -270,7 +270,7 @@
 }
 
 .project-chapters a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-color: var(--color-accent);
 }
 
@@ -374,7 +374,7 @@
 }
 
 .project-phases li > span {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 12px;
   letter-spacing: var(--letter-spacing-xsmall);
   padding-top: 4px;
@@ -529,7 +529,7 @@
 }
 
 .project-challenges li > div:last-child span {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .project-challenges h3 {
@@ -738,7 +738,7 @@
 
 .project-detail-next a:hover,
 .project-detail-next a:hover strong {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .project-detail-next svg {

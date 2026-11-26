@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import ReusableTitle from "./sub-components/ReusableTitle";
+import MatrixHover from "./sub-components/MatrixHover";
 import { AboutData, skillsData } from "../Data/Data";
 import { defaultSpring, fadeIn } from "../animations/animation";
 import "../styles/AboutComp.css";
@@ -77,11 +78,12 @@ const AboutComp = () => {
 
       <div className="about-bento">
         <MDiv
-          className="about-card about-portrait-card"
+          className="about-card about-portrait-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <div className="about-portrait-frame">
             <img src={AboutData.profilePic} alt="shaun-image" />
           </div>
@@ -100,11 +102,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-intro-card"
+          className="about-card about-intro-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <span className="about-eyebrow">~/about</span>
           <div className="about-description" data-testid="about-desc">
             {paragraphs.map((paragraph, index) => (
@@ -114,11 +117,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-current-card"
+          className="about-card about-current-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <span className="about-eyebrow">Currently</span>
           <div className="about-current">
             <Sparkles size={19} strokeWidth={1.5} aria-hidden="true" />
@@ -131,11 +135,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-focus-card"
+          className="about-card about-focus-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <span className="about-eyebrow">Focus</span>
           <div className="about-focus-list">
             {AboutData.focus.map((item) => (
@@ -147,11 +152,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-toolbox-card"
+          className="about-card about-toolbox-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <div className="about-card-head">
             <span className="about-eyebrow">Toolbox</span>
             <Wrench size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -172,11 +178,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-hobbies-card"
+          className="about-card about-hobbies-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <div className="about-hobbies-head">
             <div>
               <span className="about-eyebrow">{AboutData.subtitle}</span>
@@ -260,11 +267,12 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
-          className="about-card about-connect-card"
+          className="about-card about-connect-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
+          <MatrixHover intensity="medium" />
           <span className="about-eyebrow">Find me</span>
           <h2 className="about-connect-title">Let&apos;s build something.</h2>
           <div className="about-connect-links">

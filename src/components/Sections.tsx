@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import MatrixHover from "./sub-components/MatrixHover";
 import { sectionLinks } from "../Data/Data";
 import "../styles/Sections.css";
 
@@ -22,9 +23,10 @@ const Sections = () => {
           <Link
             key={data.link}
             to={data.link}
-            className="section-card"
+            className="section-card matrix-surface"
             aria-label={data.name}
           >
+            <MatrixHover intensity="subtle" />
             <span className="section-card-top" aria-hidden="true">
               <span className="section-index">
                 {String(index + 1).padStart(2, "0")}

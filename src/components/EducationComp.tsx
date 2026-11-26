@@ -4,6 +4,7 @@ import { educationData } from "../Data/Data";
 import { div as MDiv } from "motion/react-client";
 import { defaultSpring, fadeIn } from "../animations/animation";
 import { BadgeCheck, GraduationCap } from "lucide-react";
+import MatrixHover from "./sub-components/MatrixHover";
 
 const EducationComp = () => {
   const topGpa = educationData.timelineData.reduce((best, entry) => {
@@ -62,11 +63,12 @@ const EducationComp = () => {
               </div>
 
               <MDiv
-                className="edu-card"
+                className="edu-card matrix-surface"
                 initial={fadeIn.initialy}
                 whileInView={fadeIn.whileInViewy}
                 transition={defaultSpring}
               >
+                <MatrixHover intensity="medium" />
                 <div className="edu-card-head">
                   <div className="edu-card-title">
                     <span className="edu-level">{edu.level}</span>
@@ -106,32 +108,60 @@ const EducationComp = () => {
         <div className="edu-section-head">
           <BadgeCheck size={23} strokeWidth={1.2} aria-hidden="true" />
           <h2 id="edu-credentials-title">Credentials &amp; coursework</h2>
-          <span>What filled the gaps</span>
+          <span>Self-directed, applied</span>
         </div>
 
-        <ul className="edu-credential-grid">
+        <ol className="edu-cert-list">
           {educationData.certificationData.map((cert, certIndex) => (
-            <li className="edu-credential" key={cert.courseName}>
-              <strong>{cert.courseName}</strong>
-              <span
-                className="edu-credential-author"
-                data-testid={`${certIndex}-${cert.authorName}`}
-              >
-                {cert.authorName}
+            <li
+              className="edu-cert matrix-surface"
+              key={cert.courseName}
+            >
+              <MatrixHover intensity="medium" />
+
+              <span className="edu-cert-index" aria-hidden="true">
+                {String(certIndex + 1).padStart(2, "0")}
               </span>
-              <span className="edu-credential-tags">
-                {cert.tags.map((tag, tagIndex) => (
+
+              <div className="edu-cert-body">
+                <div className="edu-cert-head">
+                  <h3>{cert.courseName}</h3>
                   <span
-                    key={tag}
-                    data-testid={`${tagIndex}-${tag}-${cert.courseName}`}
+                    className="edu-cert-author"
+                    data-testid={`${certIndex}-${cert.authorName}`}
                   >
-                    {tag}
+                    {cert.authorName}
                   </span>
-                ))}
+                </div>
+
+                <p className="edu-cert-description">{cert.description}</p>
+
+                <ul
+                  className="edu-cert-tags"
+                  aria-label={`Skills covered in ${cert.courseName}`}
+                >
+                  {cert.tags.map((tag, tagIndex) => (
+                    <li
+                      key={tag}
+                      data-testid={`${tagIndex}-${tag}-${cert.courseName}`}
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <span className="edu-cert-mark" aria-hidden="true">
+                <BadgeCheck size={20} strokeWidth={1.3} />
               </span>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        <p className="edu-cert-note">
+          <span>Note</span> Self-directed coursework — applied in the
+          projects above.
+        </p>
       </section>
     </div>
   );

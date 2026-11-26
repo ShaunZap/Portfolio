@@ -1079,7 +1079,7 @@ export const skillsData: SkillsData = {
       title: "Express.js",
       icon: imageIcons.expressIcon,
       category: "backend",
-      status: "comfortable",
+      status: "core",
       description:
         "I design REST APIs with Express, including validation, middleware, and error handling that stays readable as the app grows.",
       highlights: ["Routing", "Middleware", "API design"],

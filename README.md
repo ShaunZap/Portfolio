@@ -2,7 +2,8 @@
 
 An app-like developer portfolio built around a terminal-inspired shell: a fixed
 header and dock, a folder-style home dashboard, route-level page transitions, and
-a persistent monochrome visual system with one phosphor accent.
+a persistent monochrome visual system with one accent: phosphor green in dark
+mode, and bright tangerine fills with deep orange text in light mode.
 
 Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.vercel.app/)
 
@@ -30,8 +31,11 @@ Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.ver
   call.
 - **About** — a bento "Profile OS" layout with availability, local time, focus
   areas, a toolbox, and compact hobby picks.
-- **Projects** — project cards linking to full case studies at
+- **Projects** — a dossier index with status, role, timeline, outcome metrics,
+  stack chips, a preview carousel, and links to each full case study at
   `/projects/:slug`.
+- **Education** — an academic ledger plus a credential register with course
+  descriptions, issuers, and the skills each course covered.
 - **Skills** — an interactive constellation plus evidence-first cards. Statuses
   are `core`, `comfortable`, or `exploring`; there are deliberately no
   percentages.
@@ -41,6 +45,9 @@ Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.ver
   `localStorage`.
 - **Interface sound** — a soft Web Audio tick on buttons and links, with a
   global mute in the header that persists across visits.
+- **Matrix hover** — a pointer-reactive glyph field on cards, launcher tiles,
+  and panels. It is subtle on sections, stronger on project cards, colored by
+  the active theme, and disabled under reduced motion.
 - **Case studies** — metrics, constraints, phased approach, decision
   trade-offs, architecture, challenges, results, and reflection for every
   project.

@@ -121,7 +121,7 @@
 
 .skill-node-core:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .skill-node-category {
@@ -140,7 +140,7 @@
 .skill-node-category.is-active {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .skill-node-skill {
@@ -280,7 +280,7 @@
 .skill-filter-group button.is-active {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .skill-search {
@@ -355,7 +355,7 @@
 }
 
 .skill-result-meta button:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .skill-results {
@@ -417,8 +417,8 @@
 }
 
 .skill-card:hover {
-  border-color: var(--color-brand-700);
-  background-color: var(--color-brand-1300);
+  border-color: var(--color-accent);
+  background-color: var(--color-brand-1400);
 }
 
 .skill-card-head {
@@ -469,7 +469,7 @@
 }
 
 .skill-status.status-core {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-color: var(--color-accent-muted);
   background-color: var(--color-accent-muted);
 }
@@ -538,7 +538,7 @@
 }
 
 .skill-used-in-links a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-color: var(--color-accent);
 }
 
@@ -555,7 +555,7 @@
 }
 
 .skill-more:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .skill-empty {
@@ -579,7 +579,7 @@
 
 .skill-empty button:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .skill-exploring {
@@ -651,7 +651,7 @@
 
 .skill-exploring-list a:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 @media screen and (max-width: 900px) {

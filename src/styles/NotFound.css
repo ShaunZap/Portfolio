@@ -13,7 +13,7 @@
 }
 
 .not-found-eyebrow {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 15px;
   letter-spacing: var(--letter-spacing-medium);
 }
@@ -58,19 +58,19 @@
 
 .not-found-actions a:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .not-found-actions a.is-primary {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .not-found-actions a.is-primary:hover {
   background-color: var(--color-accent-strong);
   border-color: var(--color-accent-strong);
-  color: var(--color-brand-500);
+  color: var(--color-on-accent);
 }
 
 @media screen and (max-width: 600px) {

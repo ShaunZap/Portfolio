@@ -135,7 +135,7 @@
 }
 
 .edu-rail span {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 13px;
   letter-spacing: var(--letter-spacing-xsmall);
 }
@@ -165,8 +165,7 @@
 }
 
 .edu-card:hover {
-  border-color: var(--color-brand-700);
-  background-color: var(--color-brand-1300);
+  border-color: var(--color-accent);
 }
 
 .edu-card-head {
@@ -272,7 +271,7 @@
 }
 
 .edu-now span {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 12px;
   letter-spacing: var(--letter-spacing-medium);
   text-transform: uppercase;
@@ -283,60 +282,130 @@
   margin-left: 10px;
 }
 
-.edu-credential-grid {
+.edu-cert-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-  gap: 7px;
-}
-
-.edu-credential {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   border: 1px solid var(--color-brand-1200);
-  background-color: var(--color-brand-1300);
-  padding: 10px 12px;
-  min-width: 0;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.edu-credential:hover {
-  border-color: var(--color-brand-700);
   background-color: var(--color-brand-1400);
 }
 
-.edu-credential strong {
-  color: var(--color-brand-700);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: var(--letter-spacing-uxsmall);
+.edu-cert {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 13px 16px;
+  border-left: 2px solid transparent;
+  min-width: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.edu-credential-author {
+.edu-cert + .edu-cert {
+  border-top: 1px solid var(--color-brand-1250);
+}
+
+.edu-cert:hover {
+  border-left-color: var(--color-accent);
+}
+
+.edu-cert-index {
   color: var(--color-brand-1000);
   font-size: 12px;
   letter-spacing: var(--letter-spacing-xsmall);
-  text-transform: uppercase;
+  line-height: 1.4;
+  padding-top: 3px;
 }
 
-.edu-credential-tags {
+.edu-cert-body {
+  min-width: 0;
+}
+
+.edu-cert-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.edu-cert-head h3 {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--color-brand-700);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: var(--letter-spacing-uxsmall);
+}
+
+.edu-cert-author {
+  color: var(--color-brand-1000);
+  font-size: 11px;
+  letter-spacing: var(--letter-spacing-xsmall);
+  line-height: 1.4;
+  padding-top: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.edu-cert-description {
+  max-width: 78ch;
+  margin: 5px 0 0;
+  color: var(--color-brand-900);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: var(--letter-spacing-uxsmall);
+}
+
+.edu-cert-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
-  margin-top: 4px;
+  gap: 4px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
 
-.edu-credential-tags span {
+.edu-cert-tags li {
   border: 1px solid var(--color-brand-1200);
+  background-color: var(--color-brand-1300);
+  color: var(--color-brand-900);
+  font-size: 11px;
+  letter-spacing: var(--letter-spacing-uxsmall);
+  line-height: 1.5;
+  padding: 1px 6px;
+}
+
+.edu-cert-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand-1000);
+  padding-top: 2px;
+  transition: color 0.2s ease;
+}
+
+.edu-cert:hover .edu-cert-mark {
+  color: var(--color-accent);
+}
+
+.edu-cert-note {
+  margin: 10px 0 0;
+  border-left: 2px solid var(--color-accent);
+  padding: 3px 0 3px 12px;
   color: var(--color-brand-900);
   font-size: 12px;
+  line-height: 1.5;
   letter-spacing: var(--letter-spacing-uxsmall);
-  padding: 0 4px;
-  line-height: 1.45;
+}
+
+.edu-cert-note span {
+  color: var(--color-accent-text);
+  font-size: 9px;
+  letter-spacing: var(--letter-spacing-medium);
+  text-transform: uppercase;
+  margin-right: 5px;
 }
 
 @media screen and (max-width: 1000px) {
@@ -420,7 +489,42 @@
     font-size: 14px;
   }
 
-  .edu-credential-grid {
-    grid-template-columns: 1fr;
+  .edu-cert {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .edu-cert-index {
+    font-size: 11px;
+  }
+
+  .edu-cert-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .edu-cert-head h3 {
+    font-size: 18px;
+  }
+
+  .edu-cert-author {
+    padding-top: 0;
+  }
+
+  .edu-cert-description {
+    font-size: 13px;
+  }
+
+  .edu-cert-tags li {
+    font-size: 10px;
+  }
+
+  .edu-cert-mark {
+    display: none;
+  }
+
+  .edu-cert-note {
+    font-size: 12px;
   }
 }

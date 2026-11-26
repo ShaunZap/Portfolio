@@ -44,7 +44,7 @@
 }
 
 .footer-link.is-active {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .footer-link.is-active::after {
@@ -84,7 +84,7 @@
 
 .footer-action:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .footer-overlay {
@@ -252,13 +252,13 @@
 
 .footer-copy-button:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .footer-copy-status {
   min-height: 18px;
   margin: 4px 0 0;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 13px;
   letter-spacing: var(--letter-spacing-uxsmall);
 }

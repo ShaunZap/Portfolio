@@ -134,7 +134,7 @@
 
 .music-mini-button.is-play:hover {
   background-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .music-mini-button.is-stop {

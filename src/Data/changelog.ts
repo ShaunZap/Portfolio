@@ -8,6 +8,22 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-11-26-light-pass",
+    date: "2026-11-26",
+    title: "Light mode, recalibrated",
+    detail:
+      "Darker secondary text, bright tangerine fills with deep orange text, cleaner hover states without grey washes, and a stronger matrix field on the home launcher.",
+    href: "/",
+  },
+  {
+    id: "2026-11-26-ember-matrix",
+    date: "2026-11-26",
+    title: "Ember light, matrix hover",
+    detail:
+      "Light mode now uses a burnt-orange accent, the project index is a dossier with metrics and previews, credentials are a proper register, and cards react to the pointer with a matrix glyph field.",
+    href: "/projects",
+  },
+  {
     id: "2026-11-26-flight-protocol",
     date: "2026-11-26",
     title: "Flight protocol",

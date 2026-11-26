@@ -63,7 +63,7 @@
 
 .github-profile-link:hover,
 .github-view-all:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .github-content {
@@ -189,7 +189,7 @@
 .github-year-btn.is-active {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-brand-1400);
+  color: var(--color-on-accent);
 }
 
 .github-calendar {
@@ -426,7 +426,7 @@
 }
 
 .github-repo-live {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border: 1px solid var(--color-accent-muted);
   padding: 0 4px;
 }

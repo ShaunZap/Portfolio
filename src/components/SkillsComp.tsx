@@ -4,6 +4,7 @@ import { div as MDiv } from "motion/react-client";
 import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
 import ReusableTitle from "./sub-components/ReusableTitle";
 import SkillConstellation from "./sub-components/SkillConstellation";
+import MatrixHover from "./sub-components/MatrixHover";
 import { skillsData } from "../Data/Data";
 import {
   skillCategoryKeys,
@@ -11,11 +12,7 @@ import {
   type SkillCategoryKey,
 } from "../Data/skillCategories";
 import type { Skill, SkillStatus } from "../types/type";
-import {
-  defaultSpring,
-  fadeIn,
-  smallAnimations,
-} from "../animations/animation";
+import { defaultSpring, fadeIn } from "../animations/animation";
 import "../styles/SkillComp.css";
 
 const statusLabel: Record<SkillStatus, string> = {
@@ -51,13 +48,13 @@ const matchesQuery = (skill: Skill, query: string) => {
 
 const SkillCard = ({ skill }: { skill: Skill }) => (
   <MDiv
-    className="skill-card"
+    className="skill-card matrix-surface"
     data-testid="skill-cards"
     initial={fadeIn.initialy}
     whileInView={fadeIn.whileInViewy}
-    whileHover={smallAnimations.whileHover}
     transition={defaultSpring}
   >
+    <MatrixHover intensity="medium" />
     <div className="skill-card-head">
       <div className="skill-card-title">
         <img src={skill.icon} alt={skill.title} />

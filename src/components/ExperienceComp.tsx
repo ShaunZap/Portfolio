@@ -4,6 +4,7 @@ import "../styles/ExperienceComp.css";
 import { experienceData } from "../Data/Data";
 import { div as MDiv } from "motion/react-client";
 import { fadeIn, defaultSpring } from "../animations/animation";
+import MatrixHover from "./sub-components/MatrixHover";
 
 const ExperienceComp = () => {
   return (
@@ -51,11 +52,12 @@ const ExperienceComp = () => {
             </div>
 
             <MDiv
-              className="exp-sheet"
+              className="exp-sheet matrix-surface"
               initial={fadeIn.initialy}
               whileInView={fadeIn.whileInViewy}
               transition={defaultSpring}
             >
+              <MatrixHover intensity="medium" />
               <header className="exp-head">
                 <div>
                   <span className="exp-company">{exp.companyName}</span>
