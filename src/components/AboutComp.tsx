@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import ReusableTitle from "./sub-components/ReusableTitle";
 import MatrixHover from "./sub-components/MatrixHover";
+import PixelPortrait from "./sub-components/PixelPortrait";
 import { AboutData, skillsData } from "../Data/Data";
 import { defaultSpring, fadeIn } from "../animations/animation";
 import "../styles/AboutComp.css";
@@ -83,9 +84,8 @@ const AboutComp = () => {
           whileInView={fadeIn.whileInViewy}
           transition={defaultSpring}
         >
-          <MatrixHover intensity="medium" />
           <div className="about-portrait-frame">
-            <img src={AboutData.profilePic} alt="shaun-image" />
+            <PixelPortrait src={AboutData.profilePic} alt="shaun-image" />
           </div>
           <div className="about-status">
             <span className="about-status-dot" aria-hidden="true" />
