@@ -3,7 +3,8 @@
 An app-like developer portfolio built around a terminal-inspired shell: a fixed
 header and dock, a folder-style home dashboard, route-level page transitions, and
 a persistent monochrome visual system with one accent: phosphor green in dark
-mode, and bright tangerine fills with deep orange text in light mode.
+mode, and bright tangerine fills with readable burnt-orange text in light mode.
+Page titles and the header wordmark share a JetBrains Mono terminal treatment.
 
 Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.vercel.app/)
 
@@ -45,9 +46,10 @@ Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.ver
   `localStorage`.
 - **Interface sound** — a soft Web Audio tick on buttons and links, with a
   global mute in the header that persists across visits.
-- **Matrix hover** — a pointer-reactive glyph field on cards, launcher tiles,
-  and panels. It is subtle on sections, stronger on project cards, colored by
-  the active theme, and disabled under reduced motion.
+- **Matrix hover** — a pointer-reactive glyph field on cards and launcher tiles.
+  The five home links use an extra-dense Evervault-style preset; project cards
+  and content surfaces step down from there. It is colored by the active theme,
+  boosted in light mode, and disabled under reduced motion.
 - **Case studies** — metrics, constraints, phased approach, decision
   trade-offs, architecture, challenges, results, and reflection for every
   project.

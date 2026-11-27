@@ -328,4 +328,61 @@
   .music-volume input {
     display: none;
   }
+
+  .music-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+}
+
+@media screen and (max-height: 640px) {
+  .music-head {
+    min-height: 28px;
+    padding: 3px 8px;
+  }
+
+  .music-eyebrow {
+    font-size: 10px;
+  }
+
+  .music-body {
+    padding: 4px 8px;
+    gap: 7px;
+  }
+
+  .music-art {
+    width: 40px;
+    height: 40px;
+  }
+
+  .music-title {
+    font-size: 15px;
+  }
+
+  .music-artist {
+    font-size: 11px;
+  }
+
+  .music-progress-row {
+    margin-top: 2px;
+  }
+
+  .music-progress-row span {
+    min-width: 24px;
+    font-size: 10px;
+  }
+
+  .music-control {
+    width: 26px;
+    height: 26px;
+  }
+
+  .music-control.is-play {
+    width: 32px;
+    height: 32px;
+  }
+
+  .music-queue {
+    display: none;
+  }
 }

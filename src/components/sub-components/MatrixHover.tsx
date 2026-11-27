@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import "../../styles/MatrixHover.css";
 
-export type MatrixIntensity = "subtle" | "medium" | "strong";
+export type MatrixIntensity = "subtle" | "medium" | "strong" | "evervault";
 
 type MatrixHoverProps = {
   intensity?: MatrixIntensity;
@@ -16,41 +16,57 @@ type MatrixPreset = {
   radius: number;
   density: number;
   glow: number;
+  headAlpha: number;
   throttle: number;
 };
 
 const PRESETS: Record<MatrixIntensity, MatrixPreset> = {
   subtle: {
-    cell: 18,
-    speed: 24,
-    trail: 3,
-    baseAlpha: 0.035,
-    pointerAlpha: 0.15,
-    radius: 120,
-    density: 0.38,
-    glow: 0.035,
+    cell: 17,
+    speed: 28,
+    trail: 4,
+    baseAlpha: 0.05,
+    pointerAlpha: 0.2,
+    radius: 130,
+    density: 0.5,
+    glow: 0.05,
+    headAlpha: 0.16,
     throttle: 1000 / 30,
   },
   medium: {
-    cell: 15,
-    speed: 38,
-    trail: 5,
-    baseAlpha: 0.06,
-    pointerAlpha: 0.24,
-    radius: 150,
-    density: 0.62,
-    glow: 0.06,
+    cell: 14,
+    speed: 42,
+    trail: 6,
+    baseAlpha: 0.08,
+    pointerAlpha: 0.3,
+    radius: 160,
+    density: 0.68,
+    glow: 0.09,
+    headAlpha: 0.26,
     throttle: 1000 / 45,
   },
   strong: {
-    cell: 13,
-    speed: 54,
-    trail: 7,
-    baseAlpha: 0.085,
-    pointerAlpha: 0.32,
-    radius: 180,
-    density: 0.88,
-    glow: 0.085,
+    cell: 12,
+    speed: 58,
+    trail: 8,
+    baseAlpha: 0.11,
+    pointerAlpha: 0.4,
+    radius: 190,
+    density: 0.9,
+    glow: 0.14,
+    headAlpha: 0.38,
+    throttle: 0,
+  },
+  evervault: {
+    cell: 12,
+    speed: 64,
+    trail: 9,
+    baseAlpha: 0.14,
+    pointerAlpha: 0.62,
+    radius: 230,
+    density: 0.98,
+    glow: 0.22,
+    headAlpha: 0.6,
     throttle: 0,
   },
 };
@@ -90,6 +106,7 @@ const MatrixHover = ({ intensity = "medium" }: MatrixHoverProps) => {
     let columns: Column[] = [];
     let accent = "#b7f36b";
     let accentMuted = "rgba(183, 243, 107, 0.16)";
+    let head = "#e0e0e0";
     let boost = 1;
     let pointer = { x: -9999, y: -9999 };
     let hovering = false;
@@ -105,6 +122,8 @@ const MatrixHover = ({ intensity = "medium" }: MatrixHoverProps) => {
       accentMuted =
         styles.getPropertyValue("--color-accent-muted").trim() ||
         accentMuted;
+      head =
+        styles.getPropertyValue("--color-matrix-head").trim() || head;
 
       const storedBoost = Number.parseFloat(
         styles.getPropertyValue("--matrix-boost")
@@ -229,6 +248,16 @@ const MatrixHover = ({ intensity = "medium" }: MatrixHoverProps) => {
 
           context.globalAlpha = trailAlpha;
           context.fillText(randomGlyph(), column.x, y);
+        }
+
+        if (column.y >= -preset.cell && column.y <= height + preset.cell) {
+          context.globalAlpha = Math.min(
+            1,
+            preset.headAlpha * fade * Math.max(1, boost * 0.85)
+          );
+          context.fillStyle = head;
+          context.fillText(randomGlyph(), column.x, column.y);
+          context.fillStyle = accent;
         }
       }
 

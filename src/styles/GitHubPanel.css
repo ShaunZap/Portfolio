@@ -272,6 +272,10 @@
   background-color: var(--color-brand-1300);
 }
 
+[data-theme="light"] .github-day.level-0 {
+  box-shadow: inset 0 0 0 1px var(--color-brand-1250);
+}
+
 .github-day.level-1 {
   background-color: var(--color-brand-1250);
 }

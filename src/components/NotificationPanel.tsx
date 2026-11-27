@@ -19,7 +19,7 @@ const NotificationPanel = ({
       <Link to="/" className="titlelogo">
         <span className="logo-prefix">~/</span>
         Shaun Barreto
-        <span className="logo-cursor">_</span>
+        <span className="logo-cursor" aria-hidden="true" />
       </Link>
 
       <div

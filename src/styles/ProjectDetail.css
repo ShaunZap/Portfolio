@@ -49,11 +49,18 @@
 .project-detail-heading h1,
 .project-detail-missing h1 {
   color: var(--color-brand-500);
-  font-size: clamp(44px, 6.4vw, 88px);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: var(--letter-spacing-xsmall);
+  font-family: var(--font-family-mono);
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
   margin: 8px 0 12px;
+}
+
+.project-detail-heading h1::before,
+.project-detail-missing h1::before {
+  content: "> ";
+  color: var(--color-accent);
 }
 
 .project-detail-summary {

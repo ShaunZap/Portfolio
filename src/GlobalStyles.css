@@ -16,7 +16,11 @@
   --color-accent-strong: #5f8f1f;
   --color-accent-muted: rgba(183, 243, 107, 0.16);
   --color-on-accent: #0b0b11;
+  --color-matrix-head: #e0e0e0;
   --matrix-boost: 1;
+
+  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, "Courier New", monospace;
 
   --font-size-large: 84px;
   --font-size-medium: 40px;
@@ -32,7 +36,7 @@
 
 [data-theme="light"] {
   --color-brand-1400: #f7f6f2;
-  --color-brand-1300: #efede5;
+  --color-brand-1300: #f1efe9;
   --color-brand-1250: #e2ded4;
   --color-brand-1200: #8a8272;
   --color-brand-1100: #79766e;
@@ -42,11 +46,13 @@
   --color-brand-700: #302f2b;
   --color-brand-500: #171715;
 
-  --color-accent: #e8590c;
-  --color-accent-text: #9a3412;
-  --color-accent-strong: #f0641a;
-  --color-accent-muted: rgba(232, 89, 12, 0.12);
+  --color-accent: #f25f0a;
+  --color-accent-text: #c2410c;
+  --color-accent-strong: #ff6a00;
+  --color-accent-muted: rgba(242, 95, 10, 0.14);
   --color-on-accent: #1e1e1c;
+  --color-matrix-head: #c2410c;
+  --matrix-boost: 1.65;
 }
 
 /* Light-mode accent fills read better with a slightly stronger stroke. */

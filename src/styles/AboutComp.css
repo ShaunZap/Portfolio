@@ -255,11 +255,17 @@
 .about-hobbies-head h2,
 .about-connect-title {
   color: var(--color-brand-500);
-  font-size: var(--font-size-medium);
-  font-weight: 400;
-  letter-spacing: var(--letter-spacing-small);
+  font-family: var(--font-family-mono);
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
   margin: 3px 0 0;
-  line-height: 1.1;
+  line-height: 1.05;
+}
+
+.about-connect-title::before {
+  content: "> ";
+  color: var(--color-accent);
 }
 
 .about-hobby-tabs {

@@ -8,6 +8,14 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-11-27-terminal-flight",
+    date: "2026-11-27",
+    title: "Terminal titles, brighter light",
+    detail:
+      "Page titles now run on a JetBrains Mono terminal prompt with a block cursor. Light mode gets a brighter tangerine accent, stronger matrix fields, visible contribution cells, and a cleaner game briefing without scrollbars.",
+    href: "/",
+  },
+  {
     id: "2026-11-26-light-pass",
     date: "2026-11-26",
     title: "Light mode, recalibrated",

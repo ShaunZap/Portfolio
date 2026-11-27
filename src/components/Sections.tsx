@@ -23,10 +23,10 @@ const Sections = () => {
           <Link
             key={data.link}
             to={data.link}
-            className="section-card matrix-surface"
+            className="section-card section-card-evervault matrix-surface"
             aria-label={data.name}
           >
-            <MatrixHover intensity="subtle" />
+            <MatrixHover intensity="evervault" />
             <span className="section-card-top" aria-hidden="true">
               <span className="section-index">
                 {String(index + 1).padStart(2, "0")}
