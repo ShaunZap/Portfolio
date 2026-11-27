@@ -22,7 +22,7 @@
 .not-found h1 {
   color: var(--color-brand-500);
   font-family: var(--font-family-mono);
-  font-size: clamp(42px, 7vw, 92px);
+  font-size: clamp(40px, 6.2vw, 82px);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.04em;

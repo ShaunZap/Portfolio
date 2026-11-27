@@ -630,7 +630,7 @@ const ChopperGame = () => {
 
               <button
                 type="button"
-                className="chopper-primary"
+                className="chopper-primary is-warm"
                 onClick={beginFlight}
               >
                 Start flight
@@ -712,7 +712,7 @@ const ChopperGame = () => {
 
               <button
                 type="button"
-                className="chopper-primary"
+                className="chopper-primary is-warm"
                 onClick={beginFlight}
               >
                 Retry flight

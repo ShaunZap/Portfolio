@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Github, LockKeyhole } from "lucide-react";
 import githubSnapshotJson from "../../Data/github.json";
 import { githubFallback } from "../../Data/githubFallback";
 import { featuredRepos, GITHUB_PROFILE_URL } from "../../Data/githubConfig";
+import { fetchLiveCalendars } from "../../Data/githubLive";
 import type { GitHubSnapshot } from "../../types/github";
 import GitHubHeatmap from "./GitHubHeatmap";
 import "../../styles/GitHubPanel.css";
@@ -39,10 +40,43 @@ function timeAgo(value: string) {
   return `${amount}${unit} ago`;
 }
 
+const staticSnapshot = (() => {
+  const candidate = githubSnapshotJson as unknown as GitHubSnapshot;
+  return candidate?.user && candidate?.last12Months
+    ? candidate
+    : githubFallback;
+})();
+
 const GitHubPanel = () => {
-  const snapshot = useMemo(() => {
-    const candidate = githubSnapshotJson as unknown as GitHubSnapshot;
-    return candidate?.user && candidate?.last12Months ? candidate : githubFallback;
+  const [snapshot, setSnapshot] = useState<GitHubSnapshot>(staticSnapshot);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchLiveCalendars(Object.keys(staticSnapshot.years), controller.signal)
+      .then((live) => {
+        if (!live || controller.signal.aborted) return;
+
+        setSnapshot((current) => {
+          const years = { ...current.years };
+
+          Object.entries(live.years).forEach(([year, data]) => {
+            if (data) years[year] = data;
+          });
+
+          return {
+            ...current,
+            last12Months: live.last12Months ?? current.last12Months,
+            years,
+            updatedAt: new Date().toISOString(),
+          };
+        });
+      })
+      .catch(() => {
+        // Keep the committed snapshot when the calendar API is unreachable.
+      });
+
+    return () => controller.abort();
   }, []);
 
   const yearKeys = useMemo(
@@ -50,10 +84,14 @@ const GitHubPanel = () => {
     [snapshot.years]
   );
   const [selectedYear, setSelectedYear] = useState(
-    yearKeys[0] ?? String(new Date().getFullYear())
+    () => yearKeys[0] ?? String(new Date().getFullYear())
   );
 
-  const yearData = snapshot.years[selectedYear] ?? {
+  const activeYear = snapshot.years[selectedYear]
+    ? selectedYear
+    : yearKeys[0] ?? String(new Date().getFullYear());
+
+  const yearData = snapshot.years[activeYear] ?? {
     total: 0,
     days: [],
   };
@@ -129,7 +167,7 @@ const GitHubPanel = () => {
         </div>
 
         <GitHubHeatmap
-          year={selectedYear}
+          year={activeYear}
           total={yearData.total}
           days={yearData.days}
           years={yearKeys}

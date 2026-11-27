@@ -29,7 +29,7 @@
 .exp-hero h2 {
   color: var(--color-brand-500);
   font-family: var(--font-family-mono);
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -64,8 +64,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-accent-muted);
+  background-color: var(--color-accent-warm);
+  box-shadow: 0 0 0 3px var(--color-accent-warm-muted);
   flex-shrink: 0;
 }
 
@@ -126,6 +126,10 @@
   letter-spacing: var(--letter-spacing-xsmall);
 }
 
+[data-theme="light"] .exp-period-index {
+  color: var(--color-accent-warm);
+}
+
 .exp-period strong {
   color: var(--color-brand-700);
   font-size: 15px;
@@ -145,9 +149,9 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--color-accent-muted);
-  background-color: var(--color-accent-muted);
-  color: var(--color-accent-text);
+  border: 1px solid var(--color-accent-warm-border);
+  background-color: var(--color-accent-warm-muted);
+  color: var(--color-accent-warm-text);
   font-size: 12px;
   letter-spacing: var(--letter-spacing-medium);
   text-transform: uppercase;
@@ -159,7 +163,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .exp-sheet {
@@ -267,11 +271,15 @@
   top: 6px;
   width: 4px;
   height: 4px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .exp-column-shipped li::before {
   background-color: var(--color-brand-900);
+}
+
+[data-theme="light"] .exp-column-shipped li::before {
+  background-color: var(--color-accent-warm);
 }
 
 .exp-stack {

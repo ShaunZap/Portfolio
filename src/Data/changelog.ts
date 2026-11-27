@@ -8,6 +8,14 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-11-27-neutral-light",
+    date: "2026-11-27",
+    title: "Neutral light, orange sparks",
+    detail:
+      "Light mode is now neutral grey with a light-orange accent on tags, bullets, cursors, numbers, the contribution calendar, and a few key controls. Brand imagery keeps its colour, the footer home control is a flat orange circle that keeps its erratic jitter, and the GitHub calendar refreshes live in the browser with the committed snapshot as a fallback.",
+    href: "/",
+  },
+  {
     id: "2026-11-27-terminal-flight",
     date: "2026-11-27",
     title: "Terminal titles, brighter light",

@@ -84,9 +84,13 @@
   transition: color 0.25s ease;
 }
 
+[data-theme="light"] .section-index {
+  color: var(--color-accent-warm-text);
+}
+
 .section-card:hover .section-index,
 .section-card:focus-visible .section-index {
-  color: var(--color-accent-text);
+  color: var(--color-accent-warm-text);
 }
 
 .section-arrow {
@@ -121,7 +125,7 @@
 }
 
 [data-theme="light"] .section-card {
-  --matrix-boost: 1.95;
+  --matrix-boost: 1.5;
 }
 
 [data-theme="light"] .section-card:hover,
@@ -131,9 +135,9 @@
 
 [data-theme="light"] .section-card:hover .section-icon-well,
 [data-theme="light"] .section-card:focus-visible .section-icon-well {
-  border-color: var(--color-accent);
+  border-color: var(--color-brand-500);
   background-color: var(--color-brand-1400);
-  color: var(--color-accent);
+  color: var(--color-brand-500);
 }
 
 .section-card:hover .section-index,

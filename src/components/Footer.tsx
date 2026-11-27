@@ -18,28 +18,40 @@ import "../styles/Footer.css";
 
 const EMAIL = "shaunjesusbarreto@gmail.com";
 
-const footerNav = [{ to: "/", label: "Home", icon: House, end: true }] as const;
+const footerNav = [
+  { to: "/", label: "Home", icon: House, end: true, featured: true },
+] as const;
 
 const FooterNavItem = ({
   to,
   label,
   icon: Icon,
   end,
+  featured = false,
 }: {
   to: string;
   label: string;
   icon: LucideIcon;
   end: boolean;
+  featured?: boolean;
 }) => (
   <NavLink
     to={to}
     end={end}
     className={({ isActive }) =>
-      `footer-link${isActive ? " is-active" : ""}`
+      `footer-link${isActive ? " is-active" : ""}${
+        featured ? " is-home" : ""
+      }`
     }
     aria-label={`Go to ${label}`}
   >
-    <Icon size={24} strokeWidth={1} aria-hidden="true" />
+    {featured ? (
+      <span className="footer-home-icon">
+        <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+    ) : (
+      <Icon size={24} strokeWidth={1} aria-hidden="true" />
+    )}
     <span className="footer-link-label">{label}</span>
   </NavLink>
 );

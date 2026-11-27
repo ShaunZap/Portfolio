@@ -334,6 +334,18 @@
   color: var(--color-on-accent);
 }
 
+[data-theme="light"] .chopper-primary.is-warm {
+  border-color: var(--color-accent-warm);
+  background-color: var(--color-accent-warm);
+  color: var(--color-brand-500);
+}
+
+[data-theme="light"] .chopper-primary.is-warm:hover {
+  border-color: var(--color-accent-warm-text);
+  background-color: var(--color-accent-warm-text);
+  color: var(--color-on-accent);
+}
+
 .chopper-secondary {
   border: 1px solid var(--color-brand-1200);
   background: transparent;

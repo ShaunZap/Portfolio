@@ -19,6 +19,12 @@
   --color-matrix-head: #e0e0e0;
   --matrix-boost: 1;
 
+  /* Warm accent aliases: identical to the main accent in dark mode. */
+  --color-accent-warm: var(--color-accent);
+  --color-accent-warm-text: var(--color-accent-text);
+  --color-accent-warm-muted: var(--color-accent-muted);
+  --color-accent-warm-border: var(--color-accent-muted);
+
   --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
     Consolas, "Courier New", monospace;
 
@@ -35,24 +41,35 @@
 }
 
 [data-theme="light"] {
-  --color-brand-1400: #f7f6f2;
-  --color-brand-1300: #f1efe9;
-  --color-brand-1250: #e2ded4;
-  --color-brand-1200: #8a8272;
-  --color-brand-1100: #79766e;
-  --color-brand-1000: #686660;
-  --color-brand-900: #57554f;
-  --color-brand-800: #45433e;
-  --color-brand-700: #302f2b;
-  --color-brand-500: #171715;
+  --color-brand-1400: #f5f5f5;
+  --color-brand-1300: #ebebeb;
+  --color-brand-1250: #dcdcdc;
+  --color-brand-1200: #8a8a8a;
+  --color-brand-1100: #787878;
+  --color-brand-1000: #676767;
+  --color-brand-900: #565656;
+  --color-brand-800: #444444;
+  --color-brand-700: #2f2f2f;
+  --color-brand-500: #161616;
 
-  --color-accent: #f25f0a;
-  --color-accent-text: #c2410c;
-  --color-accent-strong: #ff6a00;
-  --color-accent-muted: rgba(242, 95, 10, 0.14);
-  --color-on-accent: #1e1e1c;
-  --color-matrix-head: #c2410c;
-  --matrix-boost: 1.65;
+  --color-accent: #161616;
+  --color-accent-text: #2f2f2f;
+  --color-accent-strong: #000000;
+  --color-accent-muted: rgba(22, 22, 22, 0.12);
+  --color-on-accent: #f5f5f5;
+  --color-matrix-head: #000000;
+  --matrix-boost: 1.25;
+
+  /* A little light orange for tags, bullets, cursors, and numbers. */
+  --color-accent-warm: #f97316;
+  --color-accent-warm-text: #c2410c;
+  --color-accent-warm-muted: rgba(249, 115, 22, 0.16);
+  --color-accent-warm-border: rgba(249, 115, 22, 0.55);
+}
+
+/* Keep imagery and brand icons in full colour in light mode. */
+[data-theme="light"] img {
+  filter: none !important;
 }
 
 /* Light-mode accent fills read better with a slightly stronger stroke. */

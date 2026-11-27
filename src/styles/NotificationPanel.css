@@ -37,10 +37,10 @@
 
 .logo-cursor {
   display: inline-block;
-  width: 0.42em;
+  width: 0.32em;
   height: 0.82em;
   margin-left: 3px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
   animation: blink 1s step-end infinite;
 }
 
@@ -76,8 +76,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-accent-muted);
+  background-color: var(--color-accent-warm);
+  box-shadow: 0 0 0 3px var(--color-accent-warm-muted);
   flex-shrink: 0;
 }
 

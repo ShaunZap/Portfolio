@@ -2,9 +2,11 @@
 
 An app-like developer portfolio built around a terminal-inspired shell: a fixed
 header and dock, a folder-style home dashboard, route-level page transitions, and
-a persistent monochrome visual system with one accent: phosphor green in dark
-mode, and bright tangerine fills with readable burnt-orange text in light mode.
-Page titles and the header wordmark share a JetBrains Mono terminal treatment.
+a persistent monochrome visual system: phosphor green in dark mode, and neutral
+greys with a light-orange accent for tags, markers, cursors, numbers, the
+contribution calendar, and a small set of key controls in light mode. Brand
+imagery keeps its colour. Page titles and the header wordmark share a JetBrains
+Mono terminal treatment.
 
 Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.vercel.app/)
 
@@ -80,6 +82,11 @@ The homepage reads `src/Data/github.json`. It is refreshed by
 `scripts/sync-github.mjs`, which pulls the public profile, repositories, and
 contribution calendars from the GitHub REST API and a public contribution
 calendar API.
+
+The panel also refreshes the public contribution calendar in the browser when it
+loads, using the committed snapshot as an instant fallback. Only public
+contributions are available to the calendar API; private work still counts on
+GitHub's own profile but not in this chart.
 
 The workflow in `.github/workflows/sync-github.yml` runs daily and commits the
 updated snapshot. To refresh it locally:

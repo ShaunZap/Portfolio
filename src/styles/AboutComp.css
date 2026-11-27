@@ -82,6 +82,14 @@
   pointer-events: none;
 }
 
+[data-theme="light"] .about-portrait-frame::after {
+  background: linear-gradient(
+    180deg,
+    transparent 60%,
+    rgba(22, 22, 22, 0.55) 100%
+  );
+}
+
 .about-portrait-frame img {
   width: 100%;
   height: 100%;
@@ -110,8 +118,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-accent-muted);
+  background-color: var(--color-accent-warm);
+  box-shadow: 0 0 0 3px var(--color-accent-warm-muted);
   flex-shrink: 0;
 }
 
@@ -256,7 +264,7 @@
 .about-connect-title {
   color: var(--color-brand-500);
   font-family: var(--font-family-mono);
-  font-size: clamp(32px, 3.4vw, 48px);
+  font-size: clamp(30px, 3.1vw, 44px);
   font-weight: 500;
   letter-spacing: -0.035em;
   margin: 3px 0 0;

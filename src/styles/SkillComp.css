@@ -469,9 +469,9 @@
 }
 
 .skill-status.status-core {
-  color: var(--color-accent-text);
-  border-color: var(--color-accent-muted);
-  background-color: var(--color-accent-muted);
+  color: var(--color-accent-warm-text);
+  border-color: var(--color-accent-warm-border);
+  background-color: var(--color-accent-warm-muted);
 }
 
 .skill-status.status-comfortable {
@@ -505,6 +505,12 @@
   font-size: 13px;
   letter-spacing: var(--letter-spacing-uxsmall);
   padding: 2px 5px;
+}
+
+[data-theme="light"] .skill-highlight {
+  border-color: var(--color-accent-warm-border);
+  background-color: var(--color-accent-warm-muted);
+  color: var(--color-accent-warm-text);
 }
 
 .skill-used-in {

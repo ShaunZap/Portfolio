@@ -50,7 +50,7 @@
 .project-detail-missing h1 {
   color: var(--color-brand-500);
   font-family: var(--font-family-mono);
-  font-size: clamp(44px, 7vw, 96px);
+  font-size: clamp(42px, 6.4vw, 86px);
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -203,7 +203,7 @@
   width: 14px;
   height: 1px;
   margin-bottom: 4px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .project-metric strong {
@@ -212,6 +212,10 @@
   font-weight: 400;
   line-height: 1;
   letter-spacing: var(--letter-spacing-xsmall);
+}
+
+[data-theme="light"] .project-metric strong {
+  color: var(--color-accent-warm-text);
 }
 
 .project-metric span {
@@ -276,6 +280,10 @@
   letter-spacing: var(--letter-spacing-xsmall);
 }
 
+[data-theme="light"] .project-chapters a span {
+  color: var(--color-accent-warm-text);
+}
+
 .project-chapters a:hover {
   color: var(--color-accent-text);
   border-color: var(--color-accent);
@@ -300,6 +308,10 @@
   font-size: 14px;
   letter-spacing: var(--letter-spacing-xsmall);
   padding-top: 8px;
+}
+
+[data-theme="light"] .project-section-index {
+  color: var(--color-accent-warm-text);
 }
 
 .project-section h2 {
@@ -356,7 +368,7 @@
   top: 10px;
   width: 4px;
   height: 4px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .project-phases {
@@ -583,7 +595,7 @@
   top: 12px;
   width: 5px;
   height: 5px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .project-reflection > div {
@@ -614,7 +626,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--color-accent);
+  color: var(--color-accent-warm);
   font-size: 14px;
 }
 
@@ -665,7 +677,7 @@
   top: 5px;
   width: 4px;
   height: 4px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
 }
 
 .project-detail-stack {

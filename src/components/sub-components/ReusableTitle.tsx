@@ -24,18 +24,12 @@ const ReusableTitle = ({ title }: { title: string }) => {
     letters.forEach((letter, index) => {
       const el = letter as HTMLElement;
       if (typeof el.animate === "function") {
-        el.animate(
-          [
-            { opacity: 0, transform: "translateY(30px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          {
-            delay: index * 80,
-            duration: 700,
-            easing: "ease-out",
-            fill: "forwards",
-          }
-        );
+        el.animate([{ opacity: 0 }, { opacity: 1 }], {
+          delay: index * 65,
+          duration: 1,
+          easing: "steps(1, end)",
+          fill: "forwards",
+        });
       }
     });
   }, [title]);
@@ -72,7 +66,11 @@ const ReusableTitle = ({ title }: { title: string }) => {
                 {char === " " ? "\u00A0" : char}
               </span>
             ))}
-            <span className="terminal-title-cursor" aria-hidden="true" />
+            <span
+              className="terminal-title-cursor"
+              style={{ animationDelay: `${title.length * 65}ms` }}
+              aria-hidden="true"
+            />
           </span>
         </span>
 

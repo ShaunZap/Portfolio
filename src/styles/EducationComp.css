@@ -29,7 +29,7 @@
 .edu-hero h2 {
   color: var(--color-brand-500);
   font-family: var(--font-family-mono);
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -80,6 +80,10 @@
   letter-spacing: var(--letter-spacing-uxsmall);
   margin: 0;
   white-space: nowrap;
+}
+
+[data-theme="light"] .edu-stats dd {
+  color: var(--color-accent-warm);
 }
 
 .edu-ledger,
@@ -141,7 +145,7 @@
 }
 
 .edu-rail span {
-  color: var(--color-accent-text);
+  color: var(--color-accent-warm-text);
   font-size: 13px;
   letter-spacing: var(--letter-spacing-xsmall);
 }
@@ -196,6 +200,12 @@
   text-transform: uppercase;
   padding: 1px 5px;
   margin-bottom: 5px;
+}
+
+[data-theme="light"] .edu-level {
+  border-color: var(--color-accent-warm-border);
+  background-color: var(--color-accent-warm-muted);
+  color: var(--color-accent-warm-text);
 }
 
 .edu-card-title h3 {
@@ -262,7 +272,7 @@
   top: 6px;
   width: 4px;
   height: 4px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-warm);
   opacity: 0.75;
 }
 
@@ -323,6 +333,10 @@
   padding-top: 3px;
 }
 
+[data-theme="light"] .edu-cert-index {
+  color: var(--color-accent-warm-text);
+}
+
 .edu-cert-body {
   min-width: 0;
 }
@@ -381,6 +395,12 @@
   letter-spacing: var(--letter-spacing-uxsmall);
   line-height: 1.5;
   padding: 1px 6px;
+}
+
+[data-theme="light"] .edu-cert-tags li {
+  border-color: var(--color-accent-warm-border);
+  background-color: var(--color-accent-warm-muted);
+  color: var(--color-accent-warm-text);
 }
 
 .edu-cert-mark {
