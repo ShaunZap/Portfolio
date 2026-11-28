@@ -26,11 +26,9 @@ export const sectionLinks = [
 
 export const AboutData: AboutDatas = {
   profilePic: imageIcons.profilePic,
-  description: `"Full-Stack Developer. AI Explorer. Problem Solver".
+  description: `Full-stack developer building production web platforms and applied AI systems.
 
-Based in Goa, I bridge the gap between complex backend logic and high-fidelity frontends. My current focus is at the intersection of web development and Artificial Intelligence—implementing and fine-tuning models to create more impactful user tools.
-
-I value clean architecture, continuous learning, and a good cup of coffee. Let’s connect and build something that doesn't just work, but scales.`,
+I work across React, TypeScript, Node.js, and PostgreSQL, with a focus on reliable APIs, clean architecture, and measurable product outcomes. Recent work includes RAG pipelines, MCP-based tooling, and agentic workflows.`,
   subtitle: "Side Quests",
   description2: `When I’m not coding, I’m usually surrounded by music. I play guitar, ukulele, and piano, and I love the challenge of picking up a new instrument. Otherwise I’m probably buried in a book, on the football pitch, or losing to my friends at badminton.`,
   availability: "Open to work · Freelance available",
@@ -40,6 +38,9 @@ I value clean architecture, continuous learning, and a good cup of coffee. Let�
     "AI-assisted tooling",
     "Scalable APIs",
     "Product-minded UI",
+    "RAG",
+    "MCPs",
+    "AI workflows",
   ],
   currently:
     "Shipping Blueprint — a project management platform built to stay fast under dense workflow data.",

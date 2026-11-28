@@ -14,15 +14,23 @@ type Pixel = {
   z: number;
   scale: number;
   lum: number;
+  baseR: number;
+  baseG: number;
+  baseB: number;
 };
 
-const COLUMNS = 64;
+const COLUMNS = 96;
 const PIXEL_SIZE = 0.14;
 const PIXEL_GAP = 0.02;
 const STEP = PIXEL_SIZE + PIXEL_GAP;
-const HOVER_RADIUS = 1.4;
-const REPEL_STRENGTH = 0.6;
-const ZOOM_SCALE = 1.8;
+const RIPPLE_RADIUS = 3;
+const RIPPLE_CENTER = 0.5;
+const RIPPLE_FREQUENCY = 4.5;
+const RIPPLE_SPEED = 4.5;
+const RIPPLE_HEIGHT = 0.35;
+const RIPPLE_SCALE = 0.45;
+const RIPPLE_SHIFT = 0.12;
+const RIPPLE_BRIGHTNESS = 0.4;
 const LERP_SPEED = 0.12;
 const FOV = 45;
 const BACKGROUND_CUTOFF = 24;
@@ -59,6 +67,10 @@ const setup = (
   let raf = 0;
   let lastAspect = 0;
   let disposed = false;
+  let pointerActive = false;
+  let intensity = 0;
+  let elapsed = 0;
+  let lastTime = performance.now();
 
   const reducedMotion =
     window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
@@ -86,6 +98,9 @@ const setup = (
 
     pixels.forEach((pixel, index) => {
       mixColor.lerpColors(lowColor, highColor, pixel.lum);
+      pixel.baseR = mixColor.r;
+      pixel.baseG = mixColor.g;
+      pixel.baseB = mixColor.b;
       target.setColorAt(index, mixColor);
     });
 
@@ -200,6 +215,9 @@ const setup = (
           z: 0,
           scale: 1,
           lum: luminance,
+          baseR: 1,
+          baseG: 1,
+          baseB: 1,
         });
       }
     }
@@ -262,6 +280,14 @@ const setup = (
     const target = mesh;
     if (!target) return;
 
+    const now = performance.now();
+    const delta = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    elapsed += delta;
+
+    const targetIntensity = pointerActive ? 1 : 0;
+    intensity += (targetIntensity - intensity) * Math.min(1, delta * 6);
+
     let moving = false;
 
     for (let i = 0; i < pixels.length; i += 1) {
@@ -269,20 +295,20 @@ const setup = (
       const deltaX = pixel.homeX - cursorWorld.x;
       const deltaY = pixel.homeY - cursorWorld.y;
       const distance = Math.hypot(deltaX, deltaY);
+      const falloff =
+        Math.max(0, 1 - distance / RIPPLE_RADIUS) *
+        Math.min(1, distance / RIPPLE_CENTER);
+      const wavePhase =
+        Math.sin(distance * RIPPLE_FREQUENCY - elapsed * RIPPLE_SPEED) *
+        intensity *
+        falloff;
 
-      let targetX = pixel.homeX;
-      let targetY = pixel.homeY;
-      let targetZ = 0;
-      let targetScale = 1;
-
-      if (distance < HOVER_RADIUS) {
-        const force = 1 - distance / HOVER_RADIUS;
-        const angle = Math.atan2(deltaY, deltaX);
-        targetX = pixel.homeX + Math.cos(angle) * force * REPEL_STRENGTH;
-        targetY = pixel.homeY + Math.sin(angle) * force * REPEL_STRENGTH;
-        targetZ = force * 0.6;
-        targetScale = 1 + force * (ZOOM_SCALE - 1);
-      }
+      const targetZ = wavePhase * RIPPLE_HEIGHT;
+      const targetScale = 1 + wavePhase * RIPPLE_SCALE;
+      const radialShift =
+        distance > 0.0001 ? (wavePhase * RIPPLE_SHIFT) / distance : 0;
+      const targetX = pixel.homeX + deltaX * radialShift;
+      const targetY = pixel.homeY + deltaY * radialShift;
 
       pixel.x += (targetX - pixel.x) * LERP_SPEED;
       pixel.y += (targetY - pixel.y) * LERP_SPEED;
@@ -302,16 +328,29 @@ const setup = (
       dummy.scale.setScalar(pixel.scale);
       dummy.updateMatrix();
       target.setMatrixAt(i, dummy.matrix);
+
+      const brightness = 1 + wavePhase * RIPPLE_BRIGHTNESS;
+      mixColor.setRGB(
+        Math.min(1, pixel.baseR * brightness),
+        Math.min(1, pixel.baseG * brightness),
+        Math.min(1, pixel.baseB * brightness)
+      );
+      target.setColorAt(i, mixColor);
     }
 
     target.instanceMatrix.needsUpdate = true;
+    if (target.instanceColor) target.instanceColor.needsUpdate = true;
     renderer.render(scene, camera);
 
-    if (moving) raf = requestAnimationFrame(animate);
+    if (pointerActive || intensity > 0.01 || moving) {
+      raf = requestAnimationFrame(animate);
+    }
   };
 
   const startLoop = () => {
-    if (!raf && !reducedMotion) raf = requestAnimationFrame(animate);
+    if (reducedMotion || raf) return;
+    lastTime = performance.now();
+    raf = requestAnimationFrame(animate);
   };
 
   const onPointerMove = (event: PointerEvent) => {
@@ -328,12 +367,13 @@ const setup = (
 
     if (hit) {
       cursorWorld.copy(hit.point);
+      pointerActive = true;
       startLoop();
     }
   };
 
   const onPointerLeave = () => {
-    cursorWorld.set(9999, 9999, 0);
+    pointerActive = false;
     startLoop();
   };
 

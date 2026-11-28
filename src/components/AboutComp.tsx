@@ -14,7 +14,7 @@ import {
 import ReusableTitle from "./sub-components/ReusableTitle";
 import MatrixHover from "./sub-components/MatrixHover";
 import PixelPortrait from "./sub-components/PixelPortrait";
-import { AboutData, skillsData } from "../Data/Data";
+import { AboutData, experienceData, skillsData } from "../Data/Data";
 import { defaultSpring, fadeIn } from "../animations/animation";
 import "../styles/AboutComp.css";
 
@@ -117,6 +117,38 @@ const AboutComp = () => {
         </MDiv>
 
         <MDiv
+          className="about-card about-experience-card matrix-surface"
+          initial={fadeIn.initialy}
+          whileInView={fadeIn.whileInViewy}
+          transition={defaultSpring}
+        >
+          <MatrixHover intensity="medium" />
+          <div className="about-card-head">
+            <span className="about-eyebrow">Experience</span>
+            <Link className="about-journey-link" to="/experience">
+              Full experience
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          <ol className="about-journey-list">
+            {experienceData.map((role) => (
+              <li className="about-journey-item" key={role.companyName}>
+                <div className="about-journey-top">
+                  <span className="about-journey-role">{role.jobTitle}</span>
+                  <span className="about-journey-duration">
+                    {role.jobDuration}
+                  </span>
+                </div>
+                <span className="about-journey-company">
+                  {role.companyName}
+                </span>
+                <p className="about-journey-desc">{role.jobDescription}</p>
+              </li>
+            ))}
+          </ol>
+        </MDiv>
+
+        <MDiv
           className="about-card about-current-card matrix-surface"
           initial={fadeIn.initialy}
           whileInView={fadeIn.whileInViewy}
@@ -159,7 +191,7 @@ const AboutComp = () => {
         >
           <MatrixHover intensity="medium" />
           <div className="about-card-head">
-            <span className="about-eyebrow">Toolbox</span>
+            <span className="about-eyebrow">Core stack</span>
             <Wrench size={18} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div className="about-toolbox">
@@ -175,6 +207,10 @@ const AboutComp = () => {
               </Link>
             ))}
           </div>
+          <Link className="about-card-link about-toolbox-link" to="/skills">
+            View all skills
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </MDiv>
 
         <MDiv
