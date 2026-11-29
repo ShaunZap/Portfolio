@@ -44,6 +44,9 @@ Live: [portfolio-seven-omega-20.vercel.app](https://portfolio-seven-omega-20.ver
   percentages.
 - **Command palette** — press `⌘K` / `Ctrl+K` or use the header search button
   to jump between pages, projects, and actions.
+- **Boot screen** — a one-per-session terminal boot sequence with process lines,
+  a progress bar, and a skip control. It follows the active theme, uses the
+  existing green/orange accents, and is bypassed under reduced motion.
 - **Theme** — dark/light mode with system-preference fallback, persisted in
   `localStorage`.
 - **Interface sound** — a soft Web Audio tick on buttons and links, with a

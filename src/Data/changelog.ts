@@ -8,6 +8,14 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-11-29-boot-screen",
+    date: "2026-11-29",
+    title: "Terminal boot sequence",
+    detail:
+      "The site now opens with a one-per-session boot terminal: process lines, a progress bar, and a skip control. It follows the active theme, uses the existing green/orange accents, and is bypassed entirely under reduced motion.",
+    href: "/",
+  },
+  {
     id: "2026-11-27-neutral-light",
     date: "2026-11-27",
     title: "Neutral light, orange sparks",

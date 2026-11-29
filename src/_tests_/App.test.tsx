@@ -6,6 +6,10 @@ vitest.mock("../Layout", () => ({
   default: () => <div data-testid="layout-mock">Layout Component</div>,
 }));
 
+vitest.mock("../components/sub-components/SplashScreen", () => ({
+  default: () => null,
+}));
+
 describe("App", () => {
   it("renders Layout component inside App", () => {
     render(<App />);

@@ -27,3 +27,12 @@ button,
 input {
   font-family: inherit;
 }
+
+.app-shell {
+  min-height: 100vh;
+}
+
+html.is-booting,
+html.is-booting body {
+  overflow: hidden;
+}
