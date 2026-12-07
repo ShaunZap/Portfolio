@@ -8,6 +8,14 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-12-07-visitor-counter",
+    date: "2026-12-07",
+    title: "Site visits, counted",
+    detail:
+      "A small terminal-style visitor readout now sits in the center of the footer. It counts once per browser session, uses the theme's green/orange accent, and hides quietly if the counter service is unreachable.",
+    href: "/",
+  },
+  {
     id: "2026-11-29-boot-screen",
     date: "2026-11-29",
     title: "Terminal boot sequence",

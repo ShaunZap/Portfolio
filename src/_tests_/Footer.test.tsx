@@ -9,6 +9,10 @@ import {
 import Footer from "../components/Footer";
 import { MemoryRouter } from "react-router-dom";
 
+vi.mock("../components/sub-components/VisitorCount", () => ({
+  default: () => <span data-testid="visitor-count">site visits 1,234</span>,
+}));
+
 const renderWithRouter = (ui: React.ReactElement) =>
   render(<MemoryRouter>{ui}</MemoryRouter>);
 

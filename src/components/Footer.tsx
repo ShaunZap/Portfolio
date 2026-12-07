@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import VisitorCount from "./sub-components/VisitorCount";
 import "../styles/Footer.css";
 
 const EMAIL = "shaunjesusbarreto@gmail.com";
@@ -262,6 +263,8 @@ const Footer = () => {
             <FooterNavItem key={item.to} {...item} />
           ))}
         </nav>
+
+        <VisitorCount />
 
         <div className="footer-actions">
           <button
