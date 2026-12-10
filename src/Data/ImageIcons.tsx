@@ -51,23 +51,20 @@ import animeRealmIconSix from "../assets/images/projectIcons/animeRealm6.png";
 
 
 // Portfolio project images
-import portfolioIconOne from "../assets/images/projectIcons/portfolio.png";
-import portfolioIconTwo from "../assets/images/projectIcons/portfolio-2.png";
-import portfolioIconThree from "../assets/images/projectIcons/portfolio-3.png";
-import portfolioIconFour from "../assets/images/projectIcons/portfolio-4.png";
-import portfolioIconFive from "../assets/images/projectIcons/portfolio-5.png";
+import portfolioIconOne from "../assets/images/projectIcons/portfolio1.png";
+import portfolioIconTwo from "../assets/images/projectIcons/portfolio2.png";
 
 // Shortlist project images
-import shortlistIconOne from "../assets/images/projectIcons/shortlist-1.png";
-import shortlistIconTwo from "../assets/images/projectIcons/shortlist-2.png";
-import shortlistIconThree from "../assets/images/projectIcons/shortlist-3.png";
-import shortlistIconFour from "../assets/images/projectIcons/shortlist-4.png";
+import shortlistIconOne from "../assets/images/projectIcons/shortlist1.png";
+import shortlistIconTwo from "../assets/images/projectIcons/shortlist2.png";
+import shortlistIconThree from "../assets/images/projectIcons/shortlist3.png";
 
 // Blueprint project images
-import blueprintIconOne from "../assets/images/projectIcons/blueprint-1.png";
-import blueprintIconTwo from "../assets/images/projectIcons/blueprint-2.png";
-import blueprintIconThree from "../assets/images/projectIcons/blueprint-3.png";
-import blueprintIconFour from "../assets/images/projectIcons/blueprint-4.png";
+import blueprintIconOne from "../assets/images/projectIcons/blueprint1.png";
+import blueprintIconTwo from "../assets/images/projectIcons/blueprint2.png";
+import blueprintIconThree from "../assets/images/projectIcons/blueprint3.png";
+import blueprintIconFour from "../assets/images/projectIcons/blueprint4.png";
+import blueprintIconFive from "../assets/images/projectIcons/blueprint5.png";
 
 export const imageIcons = {
   profilePic,
@@ -120,15 +117,12 @@ export const imageIcons = {
   animeRealmIconSix,
   portfolioIconOne,
   portfolioIconTwo,
-  portfolioIconThree,
-  portfolioIconFour,
-  portfolioIconFive,
   shortlistIconOne,
   shortlistIconTwo,
   shortlistIconThree,
-  shortlistIconFour,
   blueprintIconOne,
   blueprintIconTwo,
   blueprintIconThree,
-  blueprintIconFour
+  blueprintIconFour,
+  blueprintIconFive
 };

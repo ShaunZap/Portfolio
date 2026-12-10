@@ -20,9 +20,9 @@ export const featuredRepos: FeaturedRepoConfig[] = [
     name: "blueprint",
     displayName: "Blueprint",
     description:
-      "Full-stack project management app built with Next.js, Prisma, PostgreSQL, and AWS.",
+      "Full-stack project workspace for small teams: Next.js, Express, PostgreSQL, role-based permissions, and email invitations.",
     htmlUrl: "https://github.com/shaun-j-barreto/blueprint",
-    homepage: "https://main.d1zew6conjh9dq.amplifyapp.com/",
+    homepage: "https://blueprint-beryl-theta.vercel.app/",
   },
   {
     name: "airesume",

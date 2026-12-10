@@ -8,6 +8,14 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    id: "2026-12-10-blueprint-refresh",
+    date: "2026-12-10",
+    title: "Blueprint, rebuilt from the live build",
+    detail:
+      "Blueprint's case study now follows the shipped app: four task views, two-layer RBAC, Brevo email, and a free-tier migration off AWS. Fresh screenshots and the new live URL are in place, and the retired stack is recorded accurately.",
+    href: "/projects/blueprint",
+  },
+  {
     id: "2026-12-07-visitor-counter",
     date: "2026-12-07",
     title: "Site visits, counted",
