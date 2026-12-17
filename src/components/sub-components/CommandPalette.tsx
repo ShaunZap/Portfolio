@@ -147,7 +147,7 @@ const CommandPalette = ({ open, onClose }: CommandPaletteProps) => {
         group: "Actions",
         icon: FileUser,
         keywords: "cv download",
-        run: () => openExternal("/Shaun_J_Barreto_Resume.pdf"),
+        run: () => openExternal("/shaun_j_barreto_CV_2026.pdf"),
       },
       {
         id: "external-github",

@@ -1,4 +1,4 @@
-import profilePic from "../assets/images/miscellaneous/profilePic.png";
+import profilePic from "../assets/images/miscellaneous/profilePic.webp";
 
 // tech icons
 import htmlICon from "../assets/images/techIcons/html.svg";

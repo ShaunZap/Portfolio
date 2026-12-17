@@ -330,7 +330,11 @@ const AboutComp = () => {
               GitHub
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href="/Shaun_J_Barreto_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a
+              href="/shaun_j_barreto_CV_2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <FileUser size={19} strokeWidth={1.5} aria-hidden="true" />
               Résumé
               <ArrowUpRight size={17} aria-hidden="true" />

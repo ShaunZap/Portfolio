@@ -53,7 +53,14 @@ const FooterNavItem = ({
     ) : (
       <Icon size={24} strokeWidth={1} aria-hidden="true" />
     )}
-    <span className="footer-link-label">{label}</span>
+    <span className="footer-link-label">
+      {featured && (
+        <span className="footer-home-prompt" aria-hidden="true">
+          ~/
+        </span>
+      )}
+      {label}
+    </span>
   </NavLink>
 );
 
@@ -180,7 +187,7 @@ const LinksSheet = ({
         <p className="footer-sheet-label">Documents</p>
         <a
           className="footer-sheet-link"
-          href="/Shaun_J_Barreto_Resume.pdf"
+          href="/shaun_j_barreto_CV_2026.pdf"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -287,7 +294,7 @@ const Footer = () => {
 
           <a
             className="footer-action"
-            href="/Shaun_J_Barreto_Resume.pdf"
+            href="/shaun_j_barreto_CV_2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View résumé"

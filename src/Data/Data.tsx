@@ -575,8 +575,8 @@ export const projectData: ProjectData[] = [
       { icon: imageIcons.framericon, name: "Framer Motion" },
     ],
     projectLinks: {
-      live: "https://airesume-beta-two.vercel.app/",
-      github: "https://github.com/shaun-j-barreto/airesume",
+      live: "https://shortlist-resume-app.vercel.app/",
+      github: "https://github.com/shaun-j-barreto/Shortlist",
     },
   },
   {

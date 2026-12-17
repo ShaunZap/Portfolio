@@ -61,27 +61,73 @@
 }
 
 .footer-link.is-home {
-  gap: 3px;
+  gap: 4px;
 }
 
+/* Terminal-style home tile: a squared prompt with accent corner brackets. */
 .footer-home-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--color-brand-500);
-  border-radius: 50%;
-  background-color: var(--color-accent-warm);
-  color: var(--color-brand-500);
-  animation: footer-home-jitter 4.8s steps(1, end) infinite;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-brand-1200);
+  background-color: var(--color-brand-1300);
+  color: var(--color-brand-800);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, box-shadow 0.2s ease;
 }
 
-[data-theme="dark"] .footer-home-icon {
-  border-color: var(--color-accent);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
+.footer-home-icon::before,
+.footer-home-icon::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-style: solid;
+  border-color: var(--color-accent-warm);
+  opacity: 0.6;
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.footer-home-icon::before {
+  top: 2px;
+  left: 2px;
+  border-width: 1px 0 0 1px;
+}
+
+.footer-home-icon::after {
+  right: 2px;
+  bottom: 2px;
+  border-width: 0 1px 1px 0;
+}
+
+.footer-home-icon svg {
+  transition: transform 0.2s ease;
+}
+
+.footer-link.is-home:hover .footer-home-icon,
+.footer-link.is-home.is-active .footer-home-icon {
+  border-color: var(--color-accent-warm);
+  background-color: var(--color-accent-warm-muted);
+  color: var(--color-accent-warm-text);
+  box-shadow: 0 0 0 1px var(--color-accent-warm-muted);
+}
+
+.footer-link.is-home:hover .footer-home-icon::before,
+.footer-link.is-home:hover .footer-home-icon::after,
+.footer-link.is-home.is-active .footer-home-icon::before,
+.footer-link.is-home.is-active .footer-home-icon::after {
+  width: 9px;
+  height: 9px;
+  opacity: 1;
+}
+
+.footer-link.is-home:hover .footer-home-icon svg {
+  transform: translateY(-1px);
 }
 
 .footer-link.is-home .footer-link-label {
@@ -89,56 +135,9 @@
   font-weight: 500;
 }
 
-@keyframes footer-home-jitter {
-
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0);
-  }
-
-  6% {
-    transform: translate(-1px, 0) rotate(-2deg);
-  }
-
-  8% {
-    transform: translate(1px, -1px) rotate(2deg);
-  }
-
-  10% {
-    transform: translate(0, 0) rotate(0);
-  }
-
-  37% {
-    transform: translate(0, 0) rotate(0);
-  }
-
-  39% {
-    transform: translate(1px, 1px) rotate(1.5deg);
-  }
-
-  41% {
-    transform: translate(-1px, 0) rotate(-1.5deg);
-  }
-
-  43% {
-    transform: translate(0, 0) rotate(0);
-  }
-
-  72% {
-    transform: translate(0, 0) rotate(0);
-  }
-
-  74% {
-    transform: translate(0, -1px) rotate(1deg);
-  }
-
-  76% {
-    transform: translate(0, 1px) rotate(-1deg);
-  }
-
-  78% {
-    transform: translate(0, 0) rotate(0);
-  }
+.footer-home-prompt {
+  margin-right: 1px;
+  color: var(--color-accent-warm-text);
 }
 
 .footer-actions {
@@ -429,6 +428,12 @@
     height: 30px;
   }
 
+  .footer-home-icon::before,
+  .footer-home-icon::after {
+    width: 5px;
+    height: 5px;
+  }
+
   .footer-link.is-active::after {
     bottom: 3px;
   }
@@ -451,10 +456,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-home-icon {
-    animation: none;
-  }
-
   .footer-visits-dot {
     animation: none;
   }

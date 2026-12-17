@@ -47,7 +47,7 @@ describe("Footer component", () => {
     expect(screen.getByTestId("resume-icon")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View résumé" })).toHaveAttribute(
       "href",
-      "/Shaun_J_Barreto_Resume.pdf"
+      "/shaun_j_barreto_CV_2026.pdf"
     );
   });
 

@@ -496,6 +496,7 @@ const PixelPortrait = ({ src, alt }: PixelPortraitProps) => {
         className={`pixel-portrait-source${ready ? " is-hidden" : ""}`}
         src={src}
         alt={alt}
+        decoding="async"
       />
     </div>
   );
