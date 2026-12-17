@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -5,7 +6,9 @@ import {
   ArrowUpRight,
   Github,
   LinkIcon,
+  Maximize2,
 } from "lucide-react";
+import ProjectLightbox from "./sub-components/ProjectLightbox";
 import { projectData } from "../Data/Data";
 import "../styles/ProjectDetail.css";
 
@@ -22,6 +25,7 @@ const chapters = [
 
 const ProjectDetailComp = () => {
   const { slug } = useParams<{ slug: string }>();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const project = projectData.find((item) => item.slug === slug);
 
   if (!project) {
@@ -104,10 +108,20 @@ const ProjectDetailComp = () => {
         </div>
 
         <figure className="project-detail-cover">
-          <img
-            src={project.projectImages[0]}
-            alt={`${project.projectTitle} interface preview`}
-          />
+          <button
+            type="button"
+            className="project-detail-cover-button"
+            onClick={() => setLightboxIndex(0)}
+            aria-label={`Open ${project.projectTitle} image gallery`}
+          >
+            <img
+              src={project.projectImages[0]}
+              alt={`${project.projectTitle} interface preview`}
+            />
+            <span className="project-detail-zoom" aria-hidden="true">
+              <Maximize2 size={15} />
+            </span>
+          </button>
           <figcaption>{project.projectDescription}</figcaption>
         </figure>
       </header>
@@ -332,14 +346,34 @@ const ProjectDetailComp = () => {
             <section className="project-detail-panel">
               <h2>More views</h2>
               <div className="project-detail-gallery">
-                {gallery.map((image, index) => (
-                  <img
-                    key={image}
-                    src={image}
-                    alt={`${project.projectTitle} detail ${index + 1}`}
-                    loading="lazy"
-                  />
-                ))}
+                {gallery.map((image, index) => {
+                  const imageIndex = index + 1;
+
+                  return (
+                    <button
+                      key={image}
+                      type="button"
+                      className="project-gallery-item"
+                      onClick={() => setLightboxIndex(imageIndex)}
+                      aria-label={`Open ${project.projectTitle} image ${
+                        imageIndex + 1
+                      } of ${project.projectImages.length}`}
+                    >
+                      <img
+                        src={image}
+                        alt={`${project.projectTitle} detail ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span
+                        className="project-gallery-zoom"
+                        aria-hidden="true"
+                      >
+                        <Maximize2 size={14} />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -355,6 +389,16 @@ const ProjectDetailComp = () => {
           </strong>
         </Link>
       </nav>
+
+      {lightboxIndex !== null && (
+        <ProjectLightbox
+          images={project.projectImages}
+          title={project.projectTitle}
+          index={lightboxIndex}
+          onIndexChange={setLightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
     </article>
   );
 };

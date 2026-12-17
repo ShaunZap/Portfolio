@@ -36,35 +36,35 @@ import userICon from "../assets/images/miscellaneous/user.svg";
 import codeICon from "../assets/images/miscellaneous/code.svg";
 
 // sooper project images
-import sooperIconOne from "../assets/images/projectIcons/Souper.png";
-import sooperIconTwo from "../assets/images/projectIcons/sooper-about.png";
-import sooperIconThree from "../assets/images/projectIcons/sooper-gallary.png";
-import sooperIconFour from "../assets/images/projectIcons/sooper-menu.png";
+import sooperIconOne from "../assets/images/projectIcons/Souper.webp";
+import sooperIconTwo from "../assets/images/projectIcons/sooper-about.webp";
+import sooperIconThree from "../assets/images/projectIcons/sooper-gallary.webp";
+import sooperIconFour from "../assets/images/projectIcons/sooper-menu.webp";
 
 // animeRealm project images
-import animeRealmIconOne from "../assets/images/projectIcons/animeRealm1.png";
-import animeRealmIconTwo from "../assets/images/projectIcons/animeRealm2.png";
-import animeRealmIconThree from "../assets/images/projectIcons/animeRealm3.png";
-import animeRealmIconFour from "../assets/images/projectIcons/animeRealm4.png";
-import animeRealmIconFive from "../assets/images/projectIcons/animeRealm5.png";
-import animeRealmIconSix from "../assets/images/projectIcons/animeRealm6.png";
+import animeRealmIconOne from "../assets/images/projectIcons/animeRealm1.webp";
+import animeRealmIconTwo from "../assets/images/projectIcons/animeRealm2.webp";
+import animeRealmIconThree from "../assets/images/projectIcons/animeRealm3.webp";
+import animeRealmIconFour from "../assets/images/projectIcons/animeRealm4.webp";
+import animeRealmIconFive from "../assets/images/projectIcons/animeRealm5.webp";
+import animeRealmIconSix from "../assets/images/projectIcons/animeRealm6.webp";
 
 
 // Portfolio project images
-import portfolioIconOne from "../assets/images/projectIcons/portfolio1.png";
-import portfolioIconTwo from "../assets/images/projectIcons/portfolio2.png";
+import portfolioIconOne from "../assets/images/projectIcons/portfolio1.webp";
+import portfolioIconTwo from "../assets/images/projectIcons/portfolio2.webp";
 
 // Shortlist project images
-import shortlistIconOne from "../assets/images/projectIcons/shortlist1.png";
-import shortlistIconTwo from "../assets/images/projectIcons/shortlist2.png";
-import shortlistIconThree from "../assets/images/projectIcons/shortlist3.png";
+import shortlistIconOne from "../assets/images/projectIcons/shortlist1.webp";
+import shortlistIconTwo from "../assets/images/projectIcons/shortlist2.webp";
+import shortlistIconThree from "../assets/images/projectIcons/shortlist3.webp";
 
 // Blueprint project images
-import blueprintIconOne from "../assets/images/projectIcons/blueprint1.png";
-import blueprintIconTwo from "../assets/images/projectIcons/blueprint2.png";
-import blueprintIconThree from "../assets/images/projectIcons/blueprint3.png";
-import blueprintIconFour from "../assets/images/projectIcons/blueprint4.png";
-import blueprintIconFive from "../assets/images/projectIcons/blueprint5.png";
+import blueprintIconOne from "../assets/images/projectIcons/blueprint1.webp";
+import blueprintIconTwo from "../assets/images/projectIcons/blueprint2.webp";
+import blueprintIconThree from "../assets/images/projectIcons/blueprint3.webp";
+import blueprintIconFour from "../assets/images/projectIcons/blueprint4.webp";
+import blueprintIconFive from "../assets/images/projectIcons/blueprint5.webp";
 
 export const imageIcons = {
   profilePic,

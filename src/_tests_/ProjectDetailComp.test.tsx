@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import ProjectDetailComp from "../components/ProjectDetailComp";
@@ -154,6 +154,84 @@ describe("ProjectDetailComp", () => {
         name: new RegExp(nextProject.projectTitle, "i"),
       })
     ).toHaveAttribute("href", `/projects/${nextProject.slug}`);
+  });
+
+  it("opens the case study gallery and steps through every image", () => {
+    const project = projectData[0];
+    const total = project.projectImages.length;
+    renderProject(project.slug);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: new RegExp(`Open ${project.projectTitle} image 2 of ${total}`, "i"),
+      })
+    );
+
+    const dialog = screen.getByRole("dialog", {
+      name: `${project.projectTitle} image gallery`,
+    });
+
+    expect(
+      within(dialog).getByRole("img", {
+        name: `${project.projectTitle} case study image 2 of ${total}`,
+      })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(`02 / 0${total}`)).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Next image" }));
+    expect(
+      within(dialog).getByRole("img", {
+        name: `${project.projectTitle} case study image 3 of ${total}`,
+      })
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Previous image" })
+    );
+    expect(
+      within(dialog).getByRole("img", {
+        name: `${project.projectTitle} case study image 2 of ${total}`,
+      })
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "ArrowRight" });
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(
+      screen.queryByRole("dialog", { name: `${project.projectTitle} image gallery` })
+    ).not.toBeInTheDocument();
+  });
+
+  it("opens the gallery from the cover image and wraps to the last image", () => {
+    const project = projectData[0];
+    const total = project.projectImages.length;
+    renderProject(project.slug);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `Open ${project.projectTitle} image gallery`,
+      })
+    );
+
+    const dialog = screen.getByRole("dialog", {
+      name: `${project.projectTitle} image gallery`,
+    });
+
+    expect(
+      within(dialog).getByRole("img", {
+        name: `${project.projectTitle} case study image 1 of ${total}`,
+      })
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "ArrowLeft" });
+    expect(
+      within(dialog).getByRole("img", {
+        name: `${project.projectTitle} case study image ${total} of ${total}`,
+      })
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close gallery" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("renders a useful not-found state", () => {

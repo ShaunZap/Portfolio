@@ -56,25 +56,19 @@
   .sections-component {
     width: 100%;
     height: 100%;
-    grid-area: 1/1/6/31;
+    grid-area: 1/1/7/31;
   }
 
   .music-component {
     width: 100%;
     height: 100%;
-    grid-area: 6/1/15/31;
-  }
-
-  .game-component {
-    width: 100%;
-    height: 100%;
-    grid-area: 15/1/30/31;
+    grid-area: 7/1/20/31;
   }
 
   .github-component {
     width: 100%;
     height: 100%;
-    grid-area: 30/1/41/31;
+    grid-area: 20/1/42/31;
     min-height: 0;
   }
 }

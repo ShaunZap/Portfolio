@@ -31,4 +31,31 @@ describe("MainContentBody", () => {
     expect(screen.getByTestId("sections-component")).toBeInTheDocument();
     expect(screen.getByTestId("music-component")).toBeInTheDocument();
   });
+
+  it("hides the game on mobile viewports", () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }))
+    );
+
+    try {
+      render(<MainContentBody />);
+
+      expect(screen.queryByTestId("game-component")).not.toBeInTheDocument();
+      expect(screen.getByTestId("github-component")).toBeInTheDocument();
+      expect(screen.getByTestId("sections-component")).toBeInTheDocument();
+      expect(screen.getByTestId("music-component")).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
